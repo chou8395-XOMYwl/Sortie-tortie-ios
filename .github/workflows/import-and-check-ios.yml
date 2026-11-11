@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'Sortie-Tortie-v7.15.1-Cloud-iOS-Build-Repo.zip'
+      - 'Sortie-Tortie-v7.15.1-Cloud-Source-Part3.zip'
   workflow_dispatch:
 
 permissions:
@@ -23,45 +23,59 @@ jobs:
         with:
           ref: main
           persist-credentials: true
-      - name: Verify and unpack the original source ZIP
+      - name: Verify and unpack all three smaller source ZIPs
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, pathlib, shutil, zipfile
+          import hashlib,pathlib,shutil,zipfile
           root=pathlib.Path.cwd()
-          archive=root/'Sortie-Tortie-v7.15.1-Cloud-iOS-Build-Repo.zip'
-          expected='8152538175e82465390f2bfb5492c0d587e44ed56793c07de08b747a0bbf66f3'
-          if archive.is_file():
-              actual=hashlib.sha256(archive.read_bytes()).hexdigest()
-              if actual!=expected:
-                  raise SystemExit('Unexpected ZIP checksum. Upload the supplied v7.15.1 cloud-build ZIP.')
-              with zipfile.ZipFile(archive) as z:
-                  entries=z.infolist()
-                  if len(entries)>1000 or sum(e.file_size for e in entries)>100_000_000:
-                      raise SystemExit('Unexpected archive size')
-                  required={'web/index.html','package-lock.json','ios/App/App.xcodeproj/project.pbxproj','codemagic.yaml'}
-                  if not required.issubset({e.filename for e in entries}):
-                      raise SystemExit('Missing required project files')
-                  for e in entries:
-                      p=pathlib.PurePosixPath(e.filename)
-                      if p.is_absolute() or '..' in p.parts or '\\' in e.filename or p.parts[0]=='.git':
-                          raise SystemExit('Unsafe archive path')
-                      if (e.external_attr >> 16) & 0o170000 == 0o120000:
-                          raise SystemExit('Archive symlinks are not allowed')
-                  for e in entries:
-                      if e.is_dir(): continue
-                      dst=root/e.filename
-                      dst.parent.mkdir(parents=True,exist_ok=True)
-                      with z.open(e) as src, dst.open('wb') as out:
-                          shutil.copyfileobj(src,out)
-              archive.unlink()
-              print('Imported and checked the complete Sortie-Tortie source')
+          base='Sortie-Tortie-v7.15.1-Cloud-Source-Part'
+          parts=[root/f'{base}{i}.zip' for i in (1,2,3)]
+          expected=[
+            '3b0673f5627e337cac5176eba21a9eec879186334777277c96232a0a88f1a202',
+            '91cd05e222095cb3ac3b6724121911d3fce0d8bd9dabc2b0d0eaef9599f6e4df',
+            '71d701cfb4576bf39aba4c3f59b34299b6a335587e2dceb99aa0ef936d704643'
+          ]
+          required={'web/index.html','package-lock.json','ios/App/App.xcodeproj/project.pbxproj','codemagic.yaml'}
+          if any(p.is_file() for p in parts):
+              if not all(p.is_file() for p in parts):
+                  raise SystemExit('Upload all three ZIPs. Missing '+', '.join(p.name for p in parts if not p.is_file()))
+              entries=[]
+              seen=set()
+              total=0
+              for part,checksum in zip(parts,expected):
+                  if hashlib.sha256(part.read_bytes()).hexdigest()!=checksum:
+                      raise SystemExit('Incorrect ZIP or corrupted upload: '+part.name)
+                  with zipfile.ZipFile(part) as source:
+                      for info in source.infolist():
+                          name=info.filename
+                          pure=pathlib.PurePosixPath(name)
+                          if pure.is_absolute() or '..' in pure.parts or '\\' in name or not pure.parts or pure.parts[0]=='.git':
+                              raise SystemExit('Unsafe source filename: '+name)
+                          if ((info.external_attr >> 16)&0o170000)==0o120000:
+                              raise SystemExit('Symlink in source archive: '+name)
+                          if info.is_dir():
+                              continue
+                          if name in seen:
+                              raise SystemExit('Duplicate source filename: '+name)
+                          seen.add(name)
+                          total+=info.file_size
+                          entries.append((part,name))
+              if len(seen)!=237 or total>40_000_000 or not required.issubset(seen):
+                  raise SystemExit('Invalid source file inventory: '+str(len(seen)))
+              for part,name in entries:
+                  target=root/name
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  with zipfile.ZipFile(part) as source,source.open(name) as data,target.open('wb') as output:
+                      shutil.copyfileobj(data,output)
+              for part in parts:
+                  part.unlink()
+              print('Original 237 app source files imported without alteration.')
           else:
-              for name in ['web/index.html','package-lock.json','ios/App/App.xcodeproj/project.pbxproj']:
-                  if not (root/name).is_file():
-                      raise SystemExit('Source not yet uploaded. Add the v7.15.1 ZIP at the repository root.')
-              print('Source already imported')
+              if not all((root/name).is_file() for name in required):
+                  raise SystemExit('Source not imported. Upload Part1, Part2, and Part3 ZIPs.')
+              print('Source already imported.')
           PY
       - name: Commit imported source to this private repository
         shell: bash
@@ -73,7 +87,7 @@ jobs:
           if git diff --cached --quiet; then
             echo 'Source already committed'
           else
-            git commit -m 'Import Sortie-Tortie v7.15.1 app source'
+            git commit -m 'Import Sortie-Tortie v7.15.1 original source [skip ci]'
             git push origin HEAD:main
           fi
 
