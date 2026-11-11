@@ -1,25 +1,26 @@
-# One-time source import — Sortie-Tortie v7.15.1
+# Smaller source upload for Sortie-Tortie v7.15.1
 
-The repository is PRIVATE. The complete game source has **not been imported yet**.
+The original source is 16.3 MB. To make phone uploads easier, it has been divided into THREE normal ZIP files of about 5.4 MB each. All 237 original source files and all 14 habitat MP3 tracks are preserved without re-encoding.
 
-## From iPhone or a computer
+**This repository must remain PRIVATE.**
 
-1. Download the file named `Sortie-Tortie-v7.15.1-Cloud-iOS-Build-Repo.zip` from the ChatGPT conversation.
-2. Open **Add file → Upload files** in this repository, or visit [the upload page](https://github.com/chou8395-XOMYwl/Sortie-tortie-ios/upload/main).
-3. Select the ZIP **as-is**. Do not unzip it or put it inside another folder.
-4. Keep the exact filename, ensure you are uploading to the root of `main`, and click **Commit changes**.
-5. Open [GitHub Actions](https://github.com/chou8395-XOMYwl/Sortie-tortie-ios/actions/workflows/import-and-check-ios.yml). The automatic workflow should:
-   - verify that the 16 MB ZIP matches the expected SHA-256,
-   - unpack all 237 game files, commit them to this private repository and remove the ZIP,
-   - start the unsigned Xcode iOS simulator build on a cloud Mac,
-   - store compilation logs and the .app as workflow artifacts.
+## Upload using your iPhone
 
-If the upload button is missing on an iPhone, open GitHub in Safari and select **Request Desktop Website**.
+1. In ChatGPT, download these three files to the iPhone Files app:
+   - `Sortie-Tortie-v7.15.1-Cloud-Source-Part1.zip`
+   - `Sortie-Tortie-v7.15.1-Cloud-Source-Part2.zip`
+   - `Sortie-Tortie-v7.15.1-Cloud-Source-Part3.zip`
+2. Open [Upload files on main](https://github.com/chou8395-XOMYwl/Sortie-tortie-ios/upload/main).
+3. Upload **Part1 and Part2 first**. Commit the changes.
+4. Upload **Part3 last**. Commit the changes. This starts the automatic build.
+5. Check [the cloud-build workflow](https://github.com/chou8395-XOMYwl/Sortie-tortie-ios/actions/workflows/import-and-check-ios.yml).
 
-## Security and costs
+If your phone allows it, you can select all three ZIPs together and commit them in one upload.
 
-- Never upload Apple account credentials, signing keys or save-transfer codes.
-- This is an **unsigned simulator build**, not TestFlight or an App Store release.
-- GitHub Actions consumes account compute minutes; review the account's allowance/billing settings before uploading.
-- The workflow does not publish the game or change your hosted website.
-- If the build fails, open the run's first error and return the log to ChatGPT to help repair the native build.
+The GitHub workflow verifies their checksums, extracts the original source into the private repository, deletes the three temporary ZIPs, then attempts to build the EXISTING iOS app on a cloud-hosted Mac without signing credentials.
+
+**Do not unzip or rename the files.** Upload all three at the root of `main`.
+
+## Limits
+
+The first cloud build is unsigned and does not create a TestFlight release. No Apple Developer membership is required for this compilation check. GitHub Actions macOS minutes may count against billing or usage allowances. No changes to your live website are made.
