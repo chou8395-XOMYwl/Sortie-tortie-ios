@@ -1,0 +1,130 @@
+name: Sortie-Tortie - import source and build unsigned iOS simulator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Sortie-Tortie-v7.15.1-Cloud-iOS-Build-Repo.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sortie-ios-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  import-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Verify and unpack the original source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil, zipfile
+          root=pathlib.Path.cwd()
+          archive=root/'Sortie-Tortie-v7.15.1-Cloud-iOS-Build-Repo.zip'
+          expected='8152538175e82465390f2bfb5492c0d587e44ed56793c07de08b747a0bbf66f3'
+          if archive.is_file():
+              actual=hashlib.sha256(archive.read_bytes()).hexdigest()
+              if actual!=expected:
+                  raise SystemExit('Unexpected ZIP checksum. Upload the supplied v7.15.1 cloud-build ZIP.')
+              with zipfile.ZipFile(archive) as z:
+                  entries=z.infolist()
+                  if len(entries)>1000 or sum(e.file_size for e in entries)>100_000_000:
+                      raise SystemExit('Unexpected archive size')
+                  required={'web/index.html','package-lock.json','ios/App/App.xcodeproj/project.pbxproj','codemagic.yaml'}
+                  if not required.issubset({e.filename for e in entries}):
+                      raise SystemExit('Missing required project files')
+                  for e in entries:
+                      p=pathlib.PurePosixPath(e.filename)
+                      if p.is_absolute() or '..' in p.parts or '\\' in e.filename or p.parts[0]=='.git':
+                          raise SystemExit('Unsafe archive path')
+                      if (e.external_attr >> 16) & 0o170000 == 0o120000:
+                          raise SystemExit('Archive symlinks are not allowed')
+                  for e in entries:
+                      if e.is_dir(): continue
+                      dst=root/e.filename
+                      dst.parent.mkdir(parents=True,exist_ok=True)
+                      with z.open(e) as src, dst.open('wb') as out:
+                          shutil.copyfileobj(src,out)
+              archive.unlink()
+              print('Imported and checked the complete Sortie-Tortie source')
+          else:
+              for name in ['web/index.html','package-lock.json','ios/App/App.xcodeproj/project.pbxproj']:
+                  if not (root/name).is_file():
+                      raise SystemExit('Source not yet uploaded. Add the v7.15.1 ZIP at the repository root.')
+              print('Source already imported')
+          PY
+      - name: Commit imported source to this private repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Source already committed'
+          else
+            git commit -m 'Import Sortie-Tortie v7.15.1 app source'
+            git push origin HEAD:main
+          fi
+
+  unsigned-ios-simulator:
+    needs: import-source
+    runs-on: macos-26
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check Xcode and source
+        run: |
+          xcodebuild -version
+          test -f ios/App/App.xcodeproj/project.pbxproj
+          test -f web/index.html
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Prepare offline game bundle and sync Capacitor
+        run: npm run sync:ios
+      - name: Verify native integration
+        run: npm run test:ios
+      - name: Build for iOS simulator with signing disabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$GITHUB_WORKSPACE/build/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build > "$GITHUB_WORKSPACE/xcodebuild-simulator.log" 2>&1 || {
+              tail -n 140 "$GITHUB_WORKSPACE/xcodebuild-simulator.log"
+              exit 1
+            }
+          tail -n 30 "$GITHUB_WORKSPACE/xcodebuild-simulator.log"
+      - name: Upload build log and simulator app
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sortie-ios-simulator-build
+          path: |
+            xcodebuild-simulator.log
+            build/DerivedData/Build/Products/Debug-iphonesimulator/*.app
+          if-no-files-found: warn
+          retention-days: 7
