@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'Sortie-Tortie-v7.15.1-Cloud-Source-Part3.zip'
+      - '.github/workflows/import-and-check-ios.yml'
   workflow_dispatch:
 
 permissions:
