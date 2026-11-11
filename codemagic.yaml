@@ -1,0 +1,108 @@
+# Sortie-Tortie v7.15.1 — cloud build for the EXISTING Capacitor/SPM iOS app.
+# Choose "ios-simulator-check" first. It needs no Apple credentials.
+# Use "ios-testflight" ONLY after adding the Apple Developer Portal integration in Codemagic.
+# Both workflows must be triggered deliberately; no automatic App Store release is configured.
+workflows:
+  ios-simulator-check:
+    name: Sortie-Tortie — unsigned iOS simulator build
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: 26.6
+      node: 22.11.0
+    scripts:
+      - name: Verify repository and tooling
+        script: |
+          set -eu
+          test -f package-lock.json
+          test -f ios/App/App.xcodeproj/project.pbxproj
+          test -f web/index.html
+          node --version
+          xcodebuild -version
+      - name: Install pinned JavaScript dependencies
+        script: |
+          set -eu
+          npm ci --no-audit --no-fund
+      - name: Prepare and synchronize existing Capacitor iOS project
+        script: |
+          set -eu
+          npm run sync:ios
+      - name: Run focused native bridge tests
+        script: |
+          set -eu
+          npm run test:ios
+      - name: Compile existing iOS app for simulator without signing
+        script: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/build/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build > "$CM_BUILD_DIR/xcodebuild-simulator.log" 2>&1 || {
+              tail -n 120 "$CM_BUILD_DIR/xcodebuild-simulator.log"
+              exit 1
+            }
+          tail -n 25 "$CM_BUILD_DIR/xcodebuild-simulator.log"
+    artifacts:
+      - build/DerivedData/Build/Products/Debug-iphonesimulator/*.app
+      - xcodebuild-simulator.log
+
+  ios-testflight:
+    name: Sortie-Tortie — signed TestFlight (manual)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      # Create a Codemagic Apple Developer Portal integration named EXACTLY this.
+      app_store_connect: sortie-tortie-apple
+    environment:
+      xcode: 26.6
+      node: 22.11.0
+      ios_signing:
+        distribution_type: app_store
+        # IMPORTANT: Change this together with capacitor.config.json and the
+        # Xcode target if your Apple account cannot register this bundle ID.
+        bundle_identifier: com.sortietortie.game
+    scripts:
+      - name: Install pinned dependencies and synchronize Capacitor
+        script: |
+          set -eu
+          npm ci --no-audit --no-fund
+          npm run sync:ios
+          npm run test:ios
+      - name: Choose unique cloud build number
+        script: |
+          set -eu
+          # This source already used build number 2. Use a distinct number for
+          # each Codemagic project build without editing gameplay or save keys.
+          python3 - <<'PY'
+          import os,re,pathlib
+          p=pathlib.Path('ios/App/App.xcodeproj/project.pbxproj')
+          s=p.read_text()
+          num=100+int(os.environ.get('PROJECT_BUILD_NUMBER','1'))
+          s,n=re.subn(r'(CURRENT_PROJECT_VERSION = )\d+(;)',lambda m:m[1]+str(num)+m[2],s)
+          if n < 2: raise SystemExit('Could not update both Xcode build configurations')
+          p.write_text(s)
+          print('Cloud build number:',num)
+          PY
+      - name: Apply App Store signing profiles
+        script: |
+          set -eu
+          xcode-project use-profiles
+      - name: Archive a signed iOS app
+        script: |
+          set -eu
+          cd ios/App
+          xcode-project build-ipa --project 'App.xcodeproj' --scheme 'App'
+    artifacts:
+      - ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # Intentionally does NOT submit to App Store review or release publicly.
+        submit_to_app_store: false
