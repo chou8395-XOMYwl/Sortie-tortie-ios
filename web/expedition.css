@@ -1,0 +1,33 @@
+.expedition-bar{flex:0 0 auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:10px;padding:4px 6px;border-radius:10px;background:#fff4dd;color:#695977;min-height:24px}.expedition-bar strong{margin-right:auto}.expedition-bar button{font:inherit;border:1px solid #bda8ca;background:#eee2ff;border-radius:12px;padding:5px 8px;color:#645073}.expedition-orders,.garden-plots{display:flex;gap:3px}.order-token,.garden-plot{display:inline-flex;align-items:center;justify-content:center;width:24px;height:26px;background:#fff9ec;border:1px solid #d6c5a6;border-radius:6px;position:relative}.order-token svg,.garden-plot svg{width:18px;height:23px}.order-token small{font-size:7px;position:absolute;right:0;bottom:0}.order-token.current{outline:2px solid #b994ce}.order-token.packed,.garden-plot.bloomed{background:#d7edbf;color:#4b773a}.garden-plot.bloomed{animation:garden-bloom .5s ease-out}.linked-shelf{outline:2px solid #a899d7;outline-offset:-2px}.bank-a{border-left:3px solid #7ab8a3!important}.bank-b{border-left:3px solid #bd97c4!important}.retired-basket{opacity:.3;visibility:hidden}.special-basket{background:repeating-linear-gradient(0deg,#f2d6ac,#f2d6ac 5px,#edd0a0 6px)!important}.carousel-track{background:radial-gradient(ellipse,#ffecc3 30%,#d6bfdb 32%,#f8dbb0 34%,#f8e8d4 63%,#e7c1c7 65%)!important;overflow:hidden!important}.carousel-track>.shelf{top:0!important;bottom:auto!important}.elevator-track{background:repeating-linear-gradient(0deg,#e8d9e8 0%,#e8d9e8 47%,#bc94b4 48%,#bc94b4 50%)!important}.bridge-state{font-weight:700}#mechanicGuide{z-index:100}
+@keyframes garden-bloom{from{transform:scale(.5)}to{transform:scale(1)}}
+@media(max-width:400px),(max-height:500px){.expedition-bar{font-size:8px;padding:2px 3px;gap:3px}.order-token,.garden-plot{width:20px;height:22px}.order-token svg,.garden-plot svg{width:16px;height:19px}}
+@media(prefers-reduced-motion:reduce){.garden-plot.bloomed{animation:none}}
+@media(max-width:350px) and (max-height:650px){body.play-fixed .brand{display:none}body.play-fixed .top{gap:0}}
+@media(min-width:601px) and (max-height:500px){body.play-fixed .board-outer{position:relative;gap:2px}body.play-fixed .run-clock{position:absolute;right:8px;top:7px;width:48%;text-align:right}body.play-fixed .board-heading{padding-right:50%}body.play-fixed .mode-badge{display:none}}
+@media(min-width:601px) and (max-height:500px){body.play-fixed .run-clock{left:8px;right:auto;top:4px;width:60%;text-align:left}body.play-fixed .board-heading{left:65%;padding:0}body.play-fixed .board-heading h3{white-space:nowrap}body.play-fixed .contract-bar{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:1px 5px}body.play-fixed .contract-orders{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis}body.play-fixed .expedition-bar{min-height:18px;padding:1px 3px}}
+
+/* Bonus baskets occupy a compact dock, never a full shelf or grid row. */
+body.play-fixed #board.has-basket{grid-template-rows:repeat(calc(var(--shelf-rows) - 1),minmax(0,1fr)) 66px}
+body.play-fixed #board .pocket-tray{grid-template-columns:60px minmax(0,1fr)!important;align-items:center;gap:10px;padding-top:4px}
+body.play-fixed #board .special-basket{width:60px;height:60px;box-sizing:border-box;border-radius:10px 10px 16px 16px;padding:3px 2px 9px}
+body.play-fixed #board .special-basket .shelf-items{grid-template-columns:1fr}
+body.play-fixed #board .special-basket .shelf-tag{font-size:6px;padding:1px 4px;letter-spacing:.5px;bottom:0}
+.basket-help{font-size:10px;line-height:1.3;color:#74607b}.retired-basket{visibility:visible;opacity:.35;pointer-events:none}
+@media(max-height:500px){body.play-fixed #board.has-basket{grid-template-rows:repeat(calc(var(--shelf-rows) - 1),minmax(0,1fr)) 48px}body.play-fixed #board .special-basket{height:44px;width:48px}body.play-fixed #board .pocket-tray{grid-template-columns:48px minmax(0,1fr)!important;padding-top:0}.basket-help{font-size:9px}}
+@media(max-height:650px){
+ body.play-fixed #board.has-basket{grid-template-rows:repeat(calc(var(--shelf-rows) - 1),minmax(0,1fr)) 36px}
+ body.play-fixed #board .special-basket{height:32px;width:44px;padding:0 2px 6px}
+ body.play-fixed #board .pocket-tray{grid-template-columns:44px minmax(0,1fr)!important;padding-top:0}
+ body.play-fixed #board .shelf{padding-top:1px;padding-bottom:4px}
+ body.play-fixed #board .conveyor-track>.shelf{padding-top:0;padding-bottom:3px}
+ body.play-fixed #board .shelf-preview{display:none}
+ body.play-fixed #board{row-gap:3px}
+}
+
+/* Landscape keeps the basket beside the shelves instead of stealing their height. */
+@media(min-width:601px) and (max-height:549px){
+ body.play-fixed #board.has-basket{grid-template-columns:repeat(4,minmax(0,1fr)) 48px!important;grid-template-rows:repeat(calc(var(--shelf-rows) - 1),minmax(0,1fr))}
+ body.play-fixed #board .pocket-tray{grid-column:5!important;grid-row:1 / -1!important;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0}
+ body.play-fixed #board .special-basket{height:60px;width:48px;flex:none;padding:1px 2px 7px}
+ body.play-fixed #board .basket-help{display:none}
+}

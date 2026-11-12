@@ -1,0 +1,48 @@
+/* Full-height portrait playfield; safe-area padding is inside the viewport. */
+/* Paint the root canvas, including Safari's area outside the fixed body.
+   Fixed body backgrounds can be clipped above the Home Screen safe area. */
+html{min-height:100%;background:#e5edce;scrollbar-width:none}
+/* A viewport-fixed painting does not end at the height of a short level.
+   The root uses its bottom colour so Safari's safe area has no cream seam. */
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 0 0,#f6e4d8,transparent 48%),linear-gradient(165deg,#fbf8ed 40%,#edf2df 72%,#e5edce 100%)}
+
+body,body.journey-open{min-height:100dvh;background:transparent!important}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+body.play-fixed{height:100dvh!important;max-height:100dvh;inset:0;overflow:hidden}
+body.play-fixed main.shell{height:100%;padding-bottom:calc(3px + env(safe-area-inset-bottom,0px));gap:4px}
+body.play-fixed .board-viewport{overflow:hidden!important}
+#portraitNotice{display:none;position:fixed;inset:0;z-index:2147483647;place-content:center;text-align:center;padding:20px;background:radial-gradient(ellipse at top,#fff8db,#dceecb);color:#426451;touch-action:none}
+#portraitNotice .turn-phone{font-size:46px;line-height:1.2}#portraitNotice h2{margin:6px}#portraitNotice p{margin:4px}
+body.portrait-required #portraitNotice{display:grid}
+body.portrait-required main,body.portrait-required dialog{visibility:hidden!important;pointer-events:none}
+@media(max-width:600px) and (orientation:portrait){
+ body.play-fixed main.shell{padding-left:calc(4px + var(--app-safe-left));padding-right:calc(4px + var(--app-safe-right));padding-top:calc(2px + var(--app-safe-top))}
+ body.play-fixed .brand .sortie-wordmark{height:29px;width:205px}
+ body.play-fixed .top{gap:3px}
+ body.play-fixed .top-actions{width:100%;gap:4px}
+ body.play-fixed .top-actions .pill-btn{min-height:32px;padding:3px 5px}
+ body.play-fixed .game-area{grid-template-rows:34px minmax(0,1fr);gap:4px}
+ body.play-fixed .toolbar .tool{min-height:32px}
+ body.play-fixed #boardShell{padding:5px 4px 6px;gap:3px;border-radius:18px}
+ body.play-fixed .board-viewport{padding:0 2px 3px}
+ body.play-fixed #board{column-gap:5px;row-gap:4px}
+ body.play-fixed #board.vertical-board.roomy-side-shelves{grid-template-columns:1.24fr .52fr 1.24fr!important}
+ body.play-fixed .board-heading{min-height:21px}
+ body.play-fixed .belt-controls button{min-height:23px}
+ body.play-fixed .contract-bar{padding:1px 3px}
+ body.play-fixed #board .shelf{padding-left:0;padding-right:0}
+ body.play-fixed #board .shelf-items{column-gap:0}
+ body.play-fixed #board .shelf-preview{height:16px}
+ body.play-fixed #board .shelf-preview span{height:16px}
+ body.play-fixed #board.has-basket{grid-template-rows:repeat(calc(var(--shelf-rows) - 1),minmax(0,1fr)) var(--basket-dock-height,54px)}
+ body.play-fixed #board .basket-help{font-size:10px;line-height:1.25}
+}
+@media(max-width:350px) and (orientation:portrait){body.play-fixed .brand .sortie-wordmark{height:24px;width:170px}}
+
+/* Journal: scroll only the entries; reserve a real footer gap and exit target. */
+#petProgressDialog .dialog{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:18px 16px 16px;gap:0}
+#petProgressDialog h2{flex:0 0 auto;margin:0 0 14px}
+#petProgressContent{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 2px 12px;scrollbar-width:none}
+#petProgressDialog #closePetProgress{flex:0 0 auto;align-self:stretch;margin:14px 0 0;min-height:46px;position:relative;z-index:1}
+#petProgressDialog .rescue-journal{box-shadow:none;border-radius:16px;margin-top:10px}
+#petProgressDialog .rescue-journal summary{padding:12px 10px}

@@ -1,0 +1,25 @@
+✔ 36 campaign puzzles have executable legal solutions without rescue (6324.089775ms)
+✔ 100 additional seeds are deterministic and independently completable (18767.963813ms)
+✔ a single empty front slot leaves hidden stock unchanged (1.905391ms)
+✔ emptying the entire front row reveals the next row (2.015678ms)
+✔ matching requires three identical products on the same shelf (1.793202ms)
+✔ a full-shelf swap can clear both participating rows (2.54344ms)
+✔ partial-target swap is rejected without mutation; its empty slot accepts a move (4.855019ms)
+✔ same-shelf swaps are supported; invalid and no-effect moves are rejected (2.271031ms)
+✔ locked work shelf opens at two matches and restored state retains its prior lock (2.340453ms)
+✔ complete hidden rows can cascade after reveal (2.868014ms)
+✔ undo restores board, score, layers and timer (127.819798ms)
+✔ 40 shuffles conserve all remaining products and have legal completions (9675.157564ms)
+✔ shuffle works with the final single triple (1.985452ms)
+✔ timer freezes, resumes, expires, and leaves calm mode untouched (2.722396ms)
+✔ malformed saves are rejected and valid snapshots round trip (29.204ms)
+✔ rescue reduces inventory only by complete triples (55.175635ms)
+✔ solver excavation stops at a newly revealed row on a partial shelf (3.378794ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36427.886922

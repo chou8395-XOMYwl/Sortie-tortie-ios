@@ -1,0 +1,8 @@
+/* Original rounded, hand-drawn letterforms; no font download required. */
+(function(root){
+ const glyph={S:'M25 9C8 1 0 17 13 24L21 28C34 37 20 51 5 42',o:'M14 18C-2 18-2 45 14 45S30 18 14 18Z',r:'M5 45V20M5 29Q12 14 23 21',t:'M13 8V36Q13 48 26 42M3 21H25',i:'M10 22V44M10 10V11',e:'M3 32H27C27 10 0 14 3 34Q5 50 26 41',T:'M1 8H32M17 8V44','-':'M4 29H18'};
+ function logo(){let x=8;const word='Sortie-Tortie';let letters='';for(let i=0;i<word.length;i++){const c=word[i],w=c==='i'?19:c==='-'?23:32;letters+=`<g transform="translate(${x} ${[1,-1,1,-2,0,1,0,-1,1,-2,0,1][i%12]}) rotate(${i%3===0?-3:i%3===1?2:0} 15 26)"><path d="${glyph[c]}"/></g>`;x+=w;}
+ return `<svg class="sortie-wordmark" aria-hidden="true" focusable="false" viewBox="0 0 460 66" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#e0bc88" stroke-width="9" transform="translate(0 3)">${letters}</g><g stroke="#fff9e9" stroke-width="10">${letters}</g><g stroke="#426d58" stroke-width="6">${letters}</g></g><g transform="translate(401 19)"><path d="M2 28Q1 3 24 3Q45 5 45 28Z" fill="#adc877" stroke="#426d58" stroke-width="2.5"/><path d="M13 7L17 19 8 27M17 19H30L37 10M30 19L36 28" fill="none" stroke="#739755" stroke-width="2"/><path d="M8 29v5m25-5v5" stroke="#426d58" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="23" r="10" fill="#c5dc92" stroke="#426d58" stroke-width="2.5"/><circle cx="49" cy="20" r="1.6" fill="#314c40"/><path d="M47 26q3 3 6-1" fill="none" stroke="#426d58" stroke-width="1.5"/><ellipse cx="45" cy="25" rx="2.5" ry="1.5" fill="#e4a292"/></g><path d="M24 59Q170 65 380 56" fill="none" stroke="#d7a266" stroke-width="2" stroke-linecap="round"/></svg>`;
+ }
+ root.SORTIE_BRAND={logo};
+})(window);

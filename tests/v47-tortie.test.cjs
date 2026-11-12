@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+require('../web/map-art.js');const t=require('../web/tortie.js');
+test('travel follows each drawn curve and stays inside all 10 regions',()=>{for(let r=1;r<=10;r++){for(let i=0;i<80;i++){const p=t.position(i,r),q=global.SORTIE_MAPS.point(i,r);assert.equal(p.x,q.x+70);assert.equal(p.y,q.y-22);}for(let i=0;i<=790;i++){const p=t.position(i/10,r);assert.ok(Number.isFinite(p.x)&&p.x>=200&&p.x<=550);assert.ok(p.y>=68&&p.y<=8600);}}});
+test('victory tiers use the same original mascot with distinct celebrations',()=>{const all=[1,2,3].map(t.celebration);assert.ok(all.every(s=>s.includes(t.svg())));assert.match(all[0],/tortie-wave/);assert.match(all[1],/tortie-dance/);assert.match(all[2],/tortie-party/);assert.equal((all[2].match(/class="tortie-confetti"/g)||[]).length,16);assert.ok(!all[0].includes('class="tortie-confetti"'));assert.match(t.celebration(NaN),/data-stars="1"/);});

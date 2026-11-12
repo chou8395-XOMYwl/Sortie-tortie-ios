@@ -1,0 +1,26 @@
+✔ saved music preference does not falsely claim playback before a gesture (1.343321ms)
+✔ play is called synchronously within the activation handler (0.361977ms)
+✔ blocked playback stays retryable instead of showing music on (0.335958ms)
+✔ repeated render/gesture while starting does not duplicate play requests (0.157337ms)
+✔ pause during a pending start cannot resurrect music (0.332382ms)
+✔ pause and return resume the same loop position (0.293193ms)
+✔ external playback interruption makes the control show Play again (0.192781ms)
+✔ late failure from an old request does not override a newer start (0.244119ms)
+✔ effects resume interrupted Web Audio and do not gate music (0.541348ms)
+✔ bundled music is a non-silent mono PCM waveform with headroom (12.327585ms)
+✔ touch implicit-capture handoff must not cancel a drag (3.607514ms)
+✔ mouse drag commits exactly once after its landing animation (0.874863ms)
+✔ blocked touch drop returns home without a move (1.263275ms)
+✔ actual board capture loss cancels instead of committing (0.948914ms)
+✔ pointercancel cleans up, and the next touch drag works (0.932089ms)
+✔ a tap leaves click handling unsuppressed (0.921723ms)
+✔ reduced motion and outside-board returns do not strand a ghost (1.741783ms)
+✔ rerender cancellation cannot commit a stale animated move (1.402911ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.039681

@@ -1,0 +1,45 @@
+{
+  "summary_date": "2026-10-30",
+  "source_record": "private analysis/rea-managed.json",
+  "source_record_sha256": "4886b7e8500202ea3cd1c662520f690edc5e9eeff287b69f38d3299ea0cec8c2",
+  "evidence_id": "ev_6534dbe09823722439400f5600d6500a7c645100b147b99117c95c10f8620f56",
+  "tool": "Reverse Engineer Anything",
+  "cli_version_recorded_in_session": "6.8",
+  "cli_version_note": "Session-recorded CLI version; not asserted by the evidence payload itself.",
+  "operation": "inspect_managed_artifact",
+  "provider": {
+    "id": "rea-dotnet-static",
+    "name": "REA managed static analysis provider",
+    "version": "1"
+  },
+  "subject": {
+    "name": "Hotfix.dll",
+    "sha256": "25e5b29a71d8fc0303e9b4c5269a05eb237e817602343d81f3488158511fba5f",
+    "byte_length": 3373568
+  },
+  "classification": {
+    "status": "managed",
+    "container": "pe",
+    "runtime_family": "unity-mono",
+    "implementation": "cil",
+    "managed_architecture": "anycpu"
+  },
+  "pe_machine": "0x014c",
+  "metadata_version": "v4.0.30319",
+  "metadata_row_counts": {
+    "TypeDef": 3394,
+    "MethodDef": 23409,
+    "Field": 16990,
+    "AssemblyRef": 32
+  },
+  "coverage": {
+    "state": "complete",
+    "issues": []
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "limitations": [
+    "Static inspection did not load the assembly, resolve dependencies through a CLR, decompile C#, or execute target code."
+  ],
+  "interpretation": "REA verified artifact classification and metadata. Gameplay method-body findings come from separate dnfile/dncil and UnityPy analysis; they are not decompilation results from this REA operation."
+}

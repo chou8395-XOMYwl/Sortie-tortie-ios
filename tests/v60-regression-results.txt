@@ -1,0 +1,41 @@
+✔ touch implicit-capture handoff must not cancel a drag (7.268614ms)
+✔ mouse drag commits exactly once after its landing animation (1.272273ms)
+✔ blocked touch drop returns home without a move (1.365564ms)
+✔ actual board capture loss cancels instead of committing (1.081575ms)
+✔ pointercancel cleans up, and the next touch drag works (1.149437ms)
+✔ a tap leaves click handling unsuppressed (0.979111ms)
+✔ reduced motion and outside-board returns do not strand a ghost (18.108315ms)
+✔ rerender cancellation cannot commit a stale animated move (1.099732ms)
+✔ stars use inclusive time boundaries and every finish earns at least one (1.114745ms)
+✔ replays improve and never lower saved stars or best time (0.974483ms)
+✔ historic sessions earn completion credit without inventing a speed record (0.213583ms)
+✔ locked and invalid level routes are rejected (0.151609ms)
+✔ corrupt records are discarded while valid records survive (0.569161ms)
+✔ all 800 levels have finite ordered goals scaled to their solutions (6122.317552ms)
+✔ mechanics start at level 3 and vary early (303.438524ms)
+✔ buddy validates stored choices and escapes names (0.898168ms)
+✔ progress transfer preserves stars, unlocks, buddy and settings without an in-flight board (2.63945ms)
+✔ invalid transfer cannot replace progress (0.395097ms)
+✔ native app bundles local assets with no remote server (0.50969ms)
+✔ native lifecycle, haptics and safe import hooks are present (0.272852ms)
+✔ all 800 levels expose front goods without fog rules (55.283826ms)
+✔ single-item pockets and conveyor mechanics remain (7.351194ms)
+✔ UI has no cover-rendering or peek-before-drag path (0.478554ms)
+✔ every customization survives normalization and produces distinct artwork (6.322108ms)
+✔ legacy profiles default new accessories without changing existing choices (0.219051ms)
+✔ woohoo schedules two voiced syllables through the volume bus and respects zero volume (0.798126ms)
+✔ early mechanics interleave with harder stocked openings (56.317448ms)
+✔ middle campaign no longer has long stationary stretches (0.55623ms)
+✔ star targets divide hard limits into thirds (3.372799ms)
+✔ headwear is anchored in the head independently of shell accessories (0.779529ms)
+✔ background drops stale graph once; next tap rebuilds with saved volume (6.695241ms)
+✔ hung old resume does not block new effects or awaken retired context (2.59347ms)
+✔ repeated native/browser notifications keep one live graph and retain mute (3.600964ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6274.482554

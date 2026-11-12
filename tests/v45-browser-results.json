@@ -1,0 +1,43 @@
+{
+  "boards": {
+    "checked": 3200,
+    "failures": 0,
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1100,
+        850
+      ]
+    ]
+  },
+  "portals": {
+    "checked": 2520,
+    "failures": 0,
+    "widths": [
+      320,
+      390,
+      844
+    ],
+    "scope": "800 landing pages and 40 map pages at each width; isolated rendering harness"
+  },
+  "interactionChecks": [
+    "locked level 2 blocked",
+    "completion of level 1 awarded stars and unlocked 2",
+    "level 2 unlocked after reload",
+    "map retained level 1 stars",
+    "pause clock unchanged between observations",
+    "direct play/800 route blocked",
+    "native music playback advanced after portal entry"
+  ]
+}

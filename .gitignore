@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.DS_Store
+analysis/
+extracted/
+node_modules/
+dist/qa-*.html
+
+dist/qa-*.js
+
+native-web/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/CapApp-SPM/.build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Cloud repository excludes generated/deployable bundles; source is in web/.
+dist/
+web/Sortie-Tortie-Playable.html
+reports/

@@ -1,0 +1,73 @@
+/* Gameplay occupies one viewport. Menus and atlas pages retain normal navigation. */
+html.play-fixed{height:100%;overflow:hidden;overscroll-behavior:none}
+body.play-fixed{position:fixed;inset:0;min-height:0;height:var(--play-height,100dvh);overflow:hidden;overscroll-behavior:none}
+body.play-fixed main.shell{height:100%;min-height:0;max-width:1050px;padding:calc(6px + var(--app-safe-top)) calc(8px + var(--app-safe-right)) calc(8px + var(--app-safe-bottom)) calc(8px + var(--app-safe-left));display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden;touch-action:none}
+body.play-fixed .top{margin:0;min-width:0;gap:6px}
+body.play-fixed .brand h1{white-space:nowrap;font-size:18px}
+body.play-fixed .brand small,body.play-fixed .brand-icon,body.play-fixed .project-footer,body.play-fixed .instruction{display:none}
+body.play-fixed #viewBtn{display:block}
+body.play-fixed .top-actions{max-width:none;gap:4px}
+body.play-fixed .top-actions .pill-btn{min-height:34px;padding:4px 7px;font-size:10px;box-shadow:none}
+body.play-fixed .game-area{margin:0;max-width:none;width:100%;min-height:0;display:grid;grid-template-rows:40px minmax(0,1fr);gap:6px;overflow:hidden}
+body.play-fixed .toolbar{position:static;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:3px;gap:3px;box-shadow:none}
+body.play-fixed .toolbar .tool{grid-column:auto;min-width:0;min-height:30px;font-size:10px;padding:2px;line-height:1.2;justify-content:center;white-space:normal;text-align:center;box-shadow:none}
+body.play-fixed .board-outer{margin:0;padding:6px 8px 10px;display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden}
+body.play-fixed .board-outer>.run-clock,body.play-fixed .board-outer>.board-heading,body.play-fixed .board-outer>.belt-controls,body.play-fixed .board-outer>.contract-bar{flex:0 0 auto;min-height:0;margin:0}
+body.play-fixed .run-clock{font-size:10px;line-height:1.3}
+body.play-fixed .board-heading{min-height:24px;gap:4px;flex-wrap:nowrap}
+body.play-fixed .desktop-title{display:none}body.play-fixed #mobileLevel{display:inline;font-size:10px;letter-spacing:0}
+body.play-fixed .music-btn,body.play-fixed .mode-badge{font-size:9px;padding:3px 5px;white-space:nowrap}
+body.play-fixed .belt-controls{gap:4px;flex-wrap:nowrap;font-size:9px}
+body.play-fixed .belt-controls>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.play-fixed .belt-controls button{font-size:9px;padding:3px;white-space:nowrap}
+body.play-fixed .contract-bar{padding:2px 5px;font-size:9px;gap:0 4px}.play-fixed .contract-orders,.play-fixed .contract-goal{font-size:8px}
+body.play-fixed .board-viewport{flex:1 1 0;height:auto;min-height:0;min-width:0;overflow:clip;padding:0 3px 5px;touch-action:none}
+body.play-fixed .shelves{width:100%;height:100%;min-height:0;grid-template-columns:repeat(var(--board-cols,2),minmax(0,1fr))!important;grid-template-rows:repeat(var(--shelf-rows),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px 8px;align-content:stretch}
+body.play-fixed .vertical-board{grid-template-columns:repeat(var(--vertical-cols,3),minmax(0,1fr))!important}
+body.play-fixed .shelf{min-width:0;min-height:0;margin:0;padding:3px 1px 7px}
+body.play-fixed .shelf-items{height:100%;min-height:0;gap:1px}
+body.play-fixed .product{height:100%;min-height:0;min-width:0;padding:0;align-items:center}
+body.play-fixed .product-art{width:100%;height:100%;min-height:0;max-height:86px}
+body.play-fixed .shelf-preview,body.play-fixed .shelf-preview span{height:20px}
+body.play-fixed .shelf-slab{height:7px;bottom:0;left:-2px;right:-2px}
+body.play-fixed .shelf-tag{bottom:-4px;font-size:6px}
+body.play-fixed .shelf-depth{font-size:6px;top:0}
+body.play-fixed .shelf-lock{inset:0 0 4px;gap:0}body.play-fixed .shelf-lock span{font-size:13px}
+body.play-fixed .conveyor-track{min-height:0!important;min-width:0}
+body.play-fixed .conveyor-track[data-axis=horizontal]>.shelf{top:2px;bottom:3px;padding:2px 1px 6px}
+body.play-fixed .conveyor-track[data-axis=vertical]>.shelf{padding:2px 1px 6px}
+body.play-fixed .conveyor-track .product-art{max-height:86px}
+body.play-fixed .pocket-tray{min-height:0;gap:5px}
+body.play-fixed .covered-art{font-size:clamp(12px,3vw,22px)}
+#detailsDialog .dialog{max-width:600px}#detailsDialog .hero{display:block!important;margin:0;background:transparent;border:0;padding:5px;box-shadow:none}
+#detailsDialog .quick-picks,#detailsDialog .bottom-note{display:flex!important;flex-wrap:wrap;justify-content:center;gap:7px}
+#detailsDialog .quick-picks button{flex:1 1 40%;min-height:40px}#detailsDialog .bottom-note>span{display:none}
+@media(max-width:600px){body.play-fixed .top{flex-direction:column;align-items:stretch;gap:3px}body.play-fixed .top-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}body.play-fixed .top-actions .pill-btn{padding:3px 2px}}
+@media(max-height:500px){body.play-fixed .top-actions .pill-btn{min-height:28px}body.play-fixed .game-area{grid-template-rows:34px minmax(0,1fr);gap:4px}body.play-fixed .toolbar .tool{min-height:26px;font-size:9px}body.play-fixed .board-outer{padding-top:3px;gap:3px}body.play-fixed .shelves{gap:4px 7px}body.play-fixed .shelf-preview{display:none}body.play-fixed .brand h1{font-size:16px}}
+/* Hidden-stock previews share the shelf width, even in narrow vertical layouts. */
+body.play-fixed .shelf-preview{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%}
+body.play-fixed .shelf-preview span{width:100%;min-width:0;max-width:30px;justify-self:center}
+body.play-fixed .conveyor-track[data-axis=horizontal]>.shelf{top:0;bottom:0;padding:0 1px 3px}
+@media(max-height:500px){
+ body.play-fixed .shelf{padding:1px 1px 4px}
+ body.play-fixed .conveyor-track[data-axis=vertical]>.shelf{padding:0 1px 3px}
+ body.play-fixed .shelf-slab{height:4px}
+}
+@media(max-height:600px){
+ body.play-fixed #board .shelf{padding:1px 1px 4px}
+ body.play-fixed #board .conveyor-track>.shelf{padding:0 1px 3px}
+ body.play-fixed #board .shelf-slab{height:4px}
+}
+@media(min-width:601px) and (max-height:500px){
+ body.play-fixed #board.vertical-board .conveyor-track .shelf-items{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr}
+ body.play-fixed .board-outer{position:relative;padding-top:20px}
+ body.play-fixed .run-clock{position:absolute;top:4px;left:8px}
+ body.play-fixed .board-heading{position:absolute;top:0;right:8px;left:38%;min-height:19px}
+ body.play-fixed .board-heading h3{font-size:9px}
+ body.play-fixed .music-btn,body.play-fixed .mode-badge{font-size:8px;padding:1px 3px}
+}
+
+/* Give three-item side shelves more width than the single-file middle belt. */
+body.play-fixed .vertical-board.roomy-side-shelves{grid-template-columns:1.15fr .7fr 1.15fr!important}
+body.play-fixed #board .product{border-width:0}
+body.play-fixed .shelf-tag{white-space:nowrap}

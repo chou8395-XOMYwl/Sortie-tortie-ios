@@ -1,0 +1,132 @@
+/* Cinematic story scenes */
+.story-dialog.story-animated{width:min(100%,560px);padding:18px}
+.story-controls{display:flex;gap:8px}.story-controls .btn{font-size:11px;padding:9px 12px}
+.story-progress{height:7px;background:#edf2e2;border-radius:999px;overflow:hidden;border:1px solid #d2dcc0;margin:2px 0 12px}
+#storyProgressBar{display:block;width:100%;height:100%;background:linear-gradient(90deg,#93b17f,#638670);transform-origin:left center;transform:scaleX(0)}
+#storyDialog.scene-paused .story-cinematic *,#storyDialog.scene-paused #storyProgressBar{animation-play-state:paused!important}
+@keyframes story-timeline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.story-stage{position:relative;min-height:265px;height:265px;border-radius:24px;overflow:hidden;border:1px solid #cdd5bd;background:linear-gradient(180deg,#f6f8ef,#e6efcf)}
+.story-cinematic{position:absolute;inset:0;overflow:hidden}
+.story-backdrop{position:absolute;inset:0;opacity:.9;transform:scale(1.06);animation:story-pan 8s ease-in-out infinite alternate}
+.story-backdrop>svg,.story-backdrop svg{width:100%;height:100%}
+.story-ground-glow,.story-portal-beam,.story-magic-ring,.story-knot,.story-banner,.story-world-trail,.story-goal-cards,.story-friend-line,.story-sparkle-band,.story-creature-row,.story-ribbon-cluster,.story-book-large,.story-character,.story-creature,.story-transformer{position:absolute;z-index:2}
+.story-ground-glow{left:7%;right:7%;bottom:16px;height:76px;background:radial-gradient(ellipse at center,#fffde7 0,#fff5b880 45%,transparent 75%)}
+.story-book-large{left:50%;top:30px;translate:-50% 0;width:76px;height:76px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(180deg,#836cc0,#9e89da);color:#fff3bc;font-size:42px;box-shadow:0 10px 26px #6d58ab55,inset 0 0 0 5px #cfbee8}
+.story-book-large.hover-glow{animation:story-hover 3s ease-in-out infinite,story-pulse 2.4s ease-in-out infinite}
+.story-book-large.burst{animation:story-burst 3.6s ease-in-out infinite}
+.story-character{bottom:24px;width:42%;max-width:210px;height:150px;animation:story-bob 3.2s ease-in-out infinite}
+.story-character.left{left:2%}.story-character.right{right:2%}.story-character.protagonist{transform-origin:50% 100%}.story-character.rival{filter:saturate(1.02)}
+.story-character.enter{animation:story-enter-left 1s ease both,story-bob 3.2s ease-in-out 1s infinite}
+.story-character.enter.delay-2{animation:story-enter-right 1.15s ease both,story-bob 3.2s ease-in-out 1.15s infinite}
+.story-character.cast{animation:story-cast 3.8s ease-in-out infinite}.story-character.react{animation:story-react 3.2s ease-in-out infinite}.story-character.stride{animation:story-stride 3s ease-in-out infinite}.story-character.celebrate,.story-character.wave{animation:story-cheer 2.8s ease-in-out infinite}.story-character.hug{animation:story-hug 3.6s ease-in-out infinite}.story-character.soften{animation:story-soften 3.6s ease-in-out infinite}.story-character.finale{left:10%}
+.story-character svg,.story-creature svg,.story-mini-friend svg,.story-row-friend svg{width:100%;height:100%}
+.story-creature{bottom:28px;width:30%;max-width:150px;height:138px;filter:drop-shadow(0 8px 14px #4d5d4030)}
+.story-creature.center{left:50%;translate:-50% 0}.story-creature.right{right:6%}
+.story-creature.captive{animation:story-wobble 2.8s ease-in-out infinite}.story-creature.free,.story-creature.hop{animation:story-hop 2.4s ease-in-out infinite}.story-creature.cheer{animation:story-hover 2.6s ease-in-out infinite}.story-creature.pulse{animation:story-wobble 2.8s ease-in-out infinite,story-pulse 2.2s ease-in-out infinite}
+.story-transformer{right:6%;bottom:10px;width:36%;height:174px}.story-transformer .before,.story-transformer .after{position:absolute;inset:0}.story-transformer .before{animation:story-fade-away 4.9s ease both}.story-transformer .after{opacity:0;transform:translateY(14px) scale(.86);animation:story-fade-in-free 4.9s ease both}
+.story-magic-ring{left:50%;bottom:90px;translate:-50% 0;width:160px;height:160px;border-radius:50%;border:4px dashed #ceb4ea;box-shadow:0 0 0 12px #ffffff26 inset;animation:story-spin 8s linear infinite,story-pulse 2.6s ease-in-out infinite}
+.story-knot{right:20%;bottom:104px;width:56px;height:56px;border-radius:18px;background:radial-gradient(circle at 35% 35%,#f0e3ff,#9b82cc 70%,#7f66b4);box-shadow:0 10px 18px #4c397d44;animation:story-pulse 2.6s ease-in-out infinite}
+.story-ribbon-cluster{inset:0;pointer-events:none}.story-ribbon{position:absolute;border:4px dashed #a98ccc;border-radius:50%;opacity:.85;animation:story-spin 10s linear infinite}.story-ribbon.arc1{left:50%;top:36px;translate:-50% 0;width:42%;height:55%;transform:rotate(-12deg)}.story-ribbon.arc2{left:17%;top:76px;width:28%;height:32%;animation-duration:8s}.story-ribbon.arc3{right:12%;top:84px;width:26%;height:34%;animation-duration:9.2s}.story-ribbon.arc4{left:30%;top:14px;width:16%;height:20%;animation-duration:6.5s}.story-ribbon.arc5{right:30%;top:10px;width:16%;height:20%;animation-duration:6.8s}
+.story-sparkle-band{left:0;right:0;top:22px;display:flex;justify-content:center;gap:12px;color:#d8b963;font-size:20px;animation:story-float-band 4s ease-in-out infinite}.story-sparkle-band.intense{font-size:22px;gap:10px}.story-particle{display:inline-block;animation:story-sparkle 2.4s ease-in-out infinite}.story-particle.p1{animation-delay:.25s}.story-particle.p2{animation-delay:.5s}.story-particle.p3{animation-delay:.75s}.story-particle.p4{animation-delay:1s}
+.story-banner{left:50%;top:22px;translate:-50% 0;padding:8px 16px;border-radius:999px;background:#fff6d8;border:1px solid #e0d09f;box-shadow:0 5px 16px #00000012;font-weight:800;color:#80612b}.story-banner.restore{background:#eef8de;border-color:#bfd59c;color:#557040}
+.story-world-trail{inset:22px 20px auto 20px;display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.story-world-chip{padding:8px 12px;border-radius:999px;background:#fff7e4cc;border:1px solid #e1d4b4;font-size:12px;font-weight:700;animation:story-hover 3.6s ease-in-out infinite}.story-world-chip.chip1{animation-delay:.3s}.story-world-chip.chip2{animation-delay:.6s}.story-world-chip.chip3{animation-delay:.9s}.story-world-chip.chip4{animation-delay:1.2s}
+.story-creature-row{left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;align-items:flex-end}.story-row-friend{display:block;width:22%;max-width:92px;height:104px;animation:story-hop 2.8s ease-in-out infinite}.story-row-friend:nth-child(2){animation-delay:.3s}.story-row-friend:nth-child(3){animation-delay:.6s}.story-row-friend:nth-child(4){animation-delay:.9s}
+.story-goal-cards{left:50%;bottom:30px;translate:-50% 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(88%,420px)}.story-goal-cards span{padding:8px 12px;border-radius:16px;background:#fff8ec;border:1px solid #dfd4b7;box-shadow:0 3px 0 #ece4d2;font-size:12px;font-weight:800}
+.story-friend-line{left:2%;right:2%;bottom:8px;display:flex;justify-content:center;align-items:flex-end;gap:2px}.story-mini-friend{width:10%;height:76px;display:block;animation:story-hop 3s ease-in-out infinite}.story-mini-friend:nth-child(2n){animation-delay:.35s}.story-mini-friend:nth-child(3n){animation-delay:.7s}
+.story-hug-heart{position:absolute;left:50%;top:72px;translate:-50% 0;font-size:38px;color:#cf7f8d;animation:story-pulse 1.8s ease-in-out infinite}
+.story-portal-beam{left:50%;top:58px;translate:-50% 0;width:160px;height:160px;background:radial-gradient(circle,#fff9d2 0,#ecdfff 35%,#9c86d8 62%,transparent 70%);opacity:.72;filter:blur(4px);animation:story-pulse 2.5s ease-in-out infinite}
+.story-backdrop.tint-coast .region-panorama,.story-backdrop.tint-crystal .region-panorama,.story-backdrop.tint-moon .region-panorama{filter:saturate(1.05) brightness(1.03)}
+@keyframes story-enter-left{from{opacity:0;transform:translateX(-26px) translateY(12px) scale(.92)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+@keyframes story-enter-right{from{opacity:0;transform:translateX(26px) translateY(12px) scale(.92)}to{opacity:1;transform:translateX(0) translateY(0) scale(1)}}
+@keyframes story-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes story-hover{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.02)}}
+@keyframes story-pulse{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes story-burst{0%,100%{transform:translate(-50%,0) scale(1)}35%{transform:translate(-50%,-4px) scale(1.08)}60%{transform:translate(-50%,0) scale(1.16)}}
+@keyframes story-pan{0%{transform:scale(1.04) translateY(-4px)}100%{transform:scale(1.1) translateY(4px)}}
+@keyframes story-cast{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(4deg) translateY(-5px)}50%{transform:rotate(-3deg) translateY(0)}75%{transform:rotate(2deg) translateY(-3px)}}
+@keyframes story-react{0%,100%{transform:translateX(0)}50%{transform:translateX(8px) translateY(-4px)}}
+@keyframes story-stride{0%,100%{transform:translateX(0) translateY(0)}50%{transform:translateX(8px) translateY(-6px)}}
+@keyframes story-cheer{0%,100%{transform:translateY(0)}25%{transform:translateY(-8px) rotate(-2deg)}55%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes story-hug{0%,100%{transform:translateX(0)}50%{transform:translateX(12px) translateY(-4px)}}
+@keyframes story-soften{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px) translateY(-2px)}}
+@keyframes story-wobble{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-3deg) translateY(-3px)}50%{transform:rotate(3deg) translateY(2px)}80%{transform:rotate(-2deg) translateY(-2px)}}
+@keyframes story-hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}45%{transform:translateY(0)}60%{transform:translateY(-6px)}}
+@keyframes story-fade-away{0%,42%{opacity:1;transform:translateY(0) scale(1)}65%,100%{opacity:0;transform:translateY(14px) scale(.78)}}
+@keyframes story-fade-in-free{0%,45%{opacity:0;transform:translateY(14px) scale(.82)}66%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes story-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes story-float-band{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes story-sparkle{0%,100%{opacity:.4;transform:translateY(0) scale(.9)}50%{opacity:1;transform:translateY(-10px) scale(1.15)}}
+@media(max-width:520px){.story-dialog.story-animated{padding:14px}.story-stage{height:244px;min-height:244px}.story-character{width:46%;height:138px}.story-creature,.story-transformer{width:38%}.story-goal-cards span,.story-world-chip{font-size:11px;padding:7px 10px}.story-controls{gap:6px}.story-controls .btn{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.story-stage *{animation:none!important;transition:none!important}.story-backdrop{transform:none}.story-transformer .after{opacity:1;transform:none}.story-transformer .before{display:none}}
+
+@media(max-height:650px){
+  .story-dialog.story-animated{padding:10px 12px}
+  .story-dialog.story-animated .story-stage{height:154px;min-height:154px}
+  .story-dialog.story-animated h2{font-size:19px;margin:6px 0}
+  .story-dialog.story-animated>p{font-size:12px;line-height:1.35;margin:5px 0}
+  .story-character{height:98px;bottom:12px}
+  .story-creature,.story-transformer{height:102px;bottom:10px}
+  .story-book-large{width:54px;height:54px;top:10px;font-size:30px}
+  .story-goal-cards,.story-friend-line{bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  #storyProgressBar{animation:none!important;transform:scaleX(1)}
+  #storyPause{display:none}
+}
+
+
+.story-petal-field,.story-glow-dots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.story-petal{position:absolute;color:#f0b7c7;font-size:18px;animation:story-petal-fall 7s linear infinite;opacity:.85}
+.story-petal.petal0{left:9%;top:14%;animation-delay:-1s}.story-petal.petal1{left:22%;top:4%;animation-delay:-2s}.story-petal.petal2{left:38%;top:10%;animation-delay:-3.5s}.story-petal.petal3{left:57%;top:2%;animation-delay:-1.8s}.story-petal.petal4{left:73%;top:12%;animation-delay:-4.2s}.story-petal.petal5{left:86%;top:6%;animation-delay:-.6s}
+.story-glow-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff9d7 0,#ffe8ad 55%,transparent 70%);animation:story-float-orb 3.8s ease-in-out infinite;opacity:.85}.story-glow-dot.d0{left:14%;top:22%}.story-glow-dot.d1{left:30%;top:15%}.story-glow-dot.d2{left:48%;top:24%}.story-glow-dot.d3{left:68%;top:18%}.story-glow-dot.d4{left:83%;top:28%}
+.story-character.hover-friend{animation:story-hover 3.3s ease-in-out infinite}
+@keyframes story-petal-fall{0%{transform:translateY(-12px) rotate(0) scale(.9);opacity:0}18%{opacity:.9}100%{transform:translateY(185px) translateX(10px) rotate(160deg) scale(1.04);opacity:0}}
+@keyframes story-float-orb{0%,100%{transform:translateY(0) scale(.8)}50%{transform:translateY(-10px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.story-petal,.story-glow-dot{animation:none!important}}
+
+/* v7.8: a miniature animated storybook, with staged actions rather than uniform bobbing. */
+.story-dialog.story-animated{border:2px solid #d8c4ed;border-radius:30px;background:linear-gradient(145deg,#fffdf2,#fff1f8);box-shadow:0 20px 80px #39255044}
+.story-stage{isolation:isolate;border:3px solid #ffedb8;box-shadow:inset 0 0 30px #ffe7b0;height:285px;border-radius:24px}
+.story-backdrop{opacity:1;filter:saturate(1.25)}
+.storybook-cloud{position:absolute;z-index:1;width:100px;height:24px;border-radius:50%;background:#ffffffe0;filter:blur(1px);animation:cloud-drift 14s ease-in-out infinite alternate}
+.storybook-cloud:before,.storybook-cloud:after{content:'';position:absolute;background:inherit;border-radius:50%;width:44px;height:40px;bottom:4px;left:13px}.storybook-cloud:after{width:58px;height:50px;left:36px}
+.cloud-a{top:36px;left:4%}.cloud-b{top:60px;right:4%;scale:.65;animation-delay:-5s}
+.storybook-foreground{position:absolute;z-index:5;inset:auto 0 0;height:22px;background:linear-gradient(0deg,#70c987cc,transparent);pointer-events:none}
+.storybook-foreground i{position:absolute;bottom:0;left:6%;width:5px;height:20px;background:#4ba978;border-radius:100%;transform-origin:bottom;animation:flower-sway 3s ease-in-out infinite alternate}
+.storybook-foreground i:before{content:'✿';position:absolute;top:-15px;left:-8px;color:#ff80ae;font:23px Georgia}.storybook-foreground i:nth-child(2){left:17%;height:12px;animation-delay:-1s}.storybook-foreground i:nth-child(3){left:83%;height:17px}.storybook-foreground i:nth-child(4){left:94%;height:25px;animation-delay:-2s}.storybook-foreground i:nth-child(5){left:73%;height:10px}.storybook-foreground i:nth-child(even):before{color:#ffca3c}
+.story-book-large{top:18px;width:118px;height:94px;background:none;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 4px 8px #9267ce77)}
+.story-book-large svg{width:100%;height:100%}.wish-page{transform-box:fill-box;transform-origin:right;animation:page-flutter 2.6s ease-in-out infinite alternate}.right-page{transform-origin:left;animation-delay:-1.2s}
+.story-speech{position:absolute;z-index:7;top:25px;left:8%;max-width:60%;background:#fffef6;color:#69428d;padding:9px 14px;border:2px solid #e5c5f2;border-radius:18px 18px 18px 3px;font-weight:800;font-size:14px;box-shadow:0 4px 0 #bfa8d52b;animation:speech-pop 8.6s both}.story-speech.right{left:auto;right:8%;border-radius:18px 18px 3px 18px}
+.story-character,.story-creature{filter:drop-shadow(0 5px 2px #634c6c25)}
+.opening-shot-0 .protagonist{animation:discover-left 8.6s both}.opening-shot-0 .rival{animation:discover-right 8.6s both}
+.opening-shot-1 .story-character{bottom:74px;height:120px;width:32%}.opening-shot-1 .story-creature-row{z-index:4;bottom:12px}.opening-shot-1 .story-speech{left:37%;font-size:12px;top:10px}
+.opening-shot-2 .rival{animation:cast-wish 8.6s both}.opening-shot-2 .protagonist{animation:surprise-hop 8.6s both}.opening-shot-2 .story-ribbon-cluster{animation:wish-spread 8.6s both}.opening-shot-2 .story-book-large{animation:book-wish 8.6s both}
+.story-world-trail.illustrated{inset:10px 8% auto;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;z-index:3}.illustrated .story-world-chip{height:65px;border-radius:50%;padding:4px;background:#fff6ed;border:3px solid #bca2e9;box-shadow:0 4px 0 #9975c833}.illustrated svg{width:100%;height:100%}.opening-shot-3 .story-creature-row{display:none}
+.opening-shot-4 .story-goal-cards{bottom:auto;top:14px}.opening-shot-4 .protagonist{animation:adventure-step 8.6s both}
+.story-knot{background:none;box-shadow:none;border-radius:0;right:15%;bottom:99px;width:72px;height:44px;animation:knot-tug 2s ease-in-out infinite}
+.story-knot:before,.story-knot:after{content:'';position:absolute;width:31px;height:27px;top:0;border:5px solid #a869df;background:#dab3fa;border-radius:60% 50% 35% 50%;rotate:20deg}.story-knot:after{right:0;rotate:-20deg}.story-knot i{position:absolute;width:16px;height:18px;background:#9258c6;left:29px;top:12px;border-radius:8px;z-index:1}.story-knot b{position:absolute;width:30px;height:25px;border-left:9px solid #ba8ce6;border-right:9px solid #ba8ce6;left:21px;top:23px;rotate:8deg}
+.rescue-shot-0 .protagonist{animation:helpful-tug 8.6s both}.rescue-shot-1 .story-ribbon-cluster{animation:ribbon-release 5s both}.rescue-shot-1 .story-magic-ring{left:auto;right:7%;translate:0;bottom:28px;animation:rescue-ring 5s both;border:4px solid #ffe39a}
+.rescue-heart-burst{position:absolute;inset:0;z-index:5;pointer-events:none}.rescue-heart-burst i{position:absolute;right:22%;bottom:80px;font:24px Georgia;color:#ff6aab;animation:heart-flight 5s both;--flight-x:-80px;--flight-y:-110px}.rescue-heart-burst i:nth-child(2){--flight-x:55px;--flight-y:-160px;color:#ffcb3a}.rescue-heart-burst i:nth-child(3){--flight-x:65px;--flight-y:-65px}.rescue-heart-burst i:nth-child(4){--flight-x:-120px;--flight-y:-50px;color:#bf76ef}.rescue-heart-burst i:nth-child(5){--flight-x:-10px;--flight-y:-180px;color:#ffcb3a}
+.rescue-shot-3 .protagonist{animation:reunion-tortie 8.6s both}.rescue-shot-3 .story-creature{animation:reunion-friend 8.6s both}.rescue-shot-3 .story-banner{display:none}.reunion-heart{position:absolute;z-index:6;left:50%;top:55px;color:#ff6c9f;font-size:40px;animation:reunion-love 8.6s both}
+@keyframes cloud-drift{to{translate:25px 0}}@keyframes flower-sway{to{rotate:12deg}}@keyframes page-flutter{to{transform:skewY(5deg) scaleX(.92)}}
+@keyframes speech-pop{0%,12%{opacity:0;transform:translateY(10px) scale(.8)}18%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes discover-left{0%{transform:translateX(-90px)}35%{transform:translateX(15px)}50%,72%{transform:translateX(15px) rotate(-8deg)}100%{transform:translateX(15px)}}
+@keyframes discover-right{0%{transform:translateX(90px)}40%{transform:translateX(-10px)}55%,78%{transform:translateX(-10px) rotate(8deg)}100%{transform:translateX(-10px)}}
+@keyframes cast-wish{0%,20%{transform:none}45%{transform:translateY(-14px) rotate(-8deg)}65%,100%{transform:translateX(12px) rotate(4deg)}}
+@keyframes surprise-hop{0%,40%{transform:none}48%{transform:translateY(-25px) rotate(-9deg)}58%,100%{transform:translateX(-10px)}}
+@keyframes wish-spread{0%,30%{opacity:0;transform:scale(.1)}65%,100%{opacity:1;transform:scale(1.1)}}
+@keyframes book-wish{0%,25%{transform:scale(1)}48%{transform:scale(1.25) rotate(8deg);filter:drop-shadow(0 0 25px #ffe38a)}65%,100%{transform:scale(1)}}
+@keyframes adventure-step{0%{transform:translateX(-30px)}35%{transform:translate(10px,-8px)}65%{transform:translate(24px,0)}100%{transform:translate(34px,-4px)}}
+@keyframes knot-tug{50%{transform:rotate(8deg) scaleX(1.1)}}
+@keyframes helpful-tug{0%{transform:translateX(-20px)}40%{transform:translateX(20px) rotate(5deg)}60%{transform:translateX(8px) rotate(-5deg)}80%,100%{transform:translateX(22px) rotate(5deg)}}
+@keyframes ribbon-release{0%,35%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:translateY(-100px) rotate(40deg) scale(1.7)}}
+@keyframes rescue-ring{0%,30%{opacity:0;transform:scale(.2)}45%{opacity:1}90%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes heart-flight{0%,42%{opacity:0;transform:scale(.2)}50%{opacity:1}100%{opacity:0;transform:translate(var(--flight-x),var(--flight-y)) rotate(25deg) scale(.8)}}
+@keyframes reunion-tortie{0%{transform:none}50%,80%{transform:translateX(35px) rotate(5deg)}100%{transform:translateX(30px)}}
+@keyframes reunion-friend{0%{transform:none}25%{transform:translate(-20px,-18px)}50%,80%{transform:translateX(-50px) rotate(-8deg)}100%{transform:translateX(-45px)}}
+@keyframes reunion-love{0%,40%{opacity:0;transform:scale(.1)}60%,90%{opacity:1;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-30px)}}
+@media(max-width:520px){.story-stage{height:240px;min-height:240px}.story-speech{font-size:12px}.illustrated .story-world-chip{height:58px}.story-book-large{width:100px;height:80px}}
+@media(max-height:650px){.story-dialog.story-animated .story-stage{height:154px;min-height:154px}.story-book-large{width:75px;height:60px;top:5px}.storybook-cloud{scale:.6}.illustrated .story-world-chip{height:45px}.story-world-trail.illustrated{gap:3px}.story-speech{top:5px;padding:5px 8px;font-size:11px}.opening-shot-1 .story-character{bottom:40px;height:80px}.opening-shot-1 .story-row-friend{height:65px}}
+@media(prefers-reduced-motion:reduce){.story-stage *,#storyProgressBar{animation:none!important;transition:none!important}.story-speech{opacity:1}.rescue-heart-burst,.rescue-shot-1 .story-ribbon-cluster,.rescue-shot-1 .story-magic-ring{display:none}.story-transformer .before{display:none}.story-transformer .after{opacity:1;transform:none}}
+/* Keep the bow below the face so the captive's expression stays readable. */
+.story-knot{bottom:40px;right:15%;scale:.8;transform-origin:50% 100%}

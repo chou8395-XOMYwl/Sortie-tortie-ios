@@ -1,0 +1,36 @@
+/* Tortie's original shared character rig. Decorative layers never intercept taps. */
+.tortie-art{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.tortie-body,.tortie-head,.tortie-wave,.tortie-foot,.tortie-eyes{transform-box:fill-box;transform-origin:center}
+.tortie-eyes{animation:tortie-blink 5s 1s infinite}
+.map-tortie{position:absolute;width:74px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px #38594220)}
+.map-tortie>span{display:block;width:max-content;margin:-8px auto 0;background:#fffdf2ed;border:1px solid #acc39b;border-radius:20px;padding:2px 7px;font:10px system-ui;color:#47684c}
+.map-tortie .tortie-body{animation:tortie-breathe 3s ease-in-out infinite}
+.map-tortie.facing-left .tortie-art{transform:scaleX(-1)}
+.map-tortie.walking .tortie-body{animation:tortie-walk .3s ease-in-out infinite alternate}
+.map-tortie.walking .tortie-foot.front{animation:tortie-step .3s ease-in-out infinite alternate}
+.map-tortie.walking .tortie-foot.back{animation:tortie-step .3s -.3s ease-in-out infinite alternate}
+.tortie-destination .portal-orb{outline:3px solid #759b68;outline-offset:5px}
+.tortie-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tortie-celebration{margin:0 auto 9px;width:min(100%,270px);font-size:14px}
+.tortie-stage{height:165px;position:relative;isolation:isolate}
+.tortie-stage>.tortie-art{position:relative;width:205px;margin:auto;z-index:1}
+.tortie-caption{display:block;color:#56764c;font:600 13px/1.4 system-ui;margin-top:3px}
+.tortie-hearts{position:absolute;left:12%;top:10%;color:#d78c9e;font:23px Georgia;animation:tortie-heart 2s ease-out 3;z-index:2}
+.tortie-wave .tortie-wave{transform-origin:90% 80%;animation:tortie-wave 1s ease-in-out 4}
+.tortie-dance .tortie-body{animation:tortie-dance .65s ease-in-out 6}
+.tortie-dance .tortie-foot{animation:tortie-step .325s ease-in-out 12 alternate}
+.tortie-party .tortie-body{animation:tortie-party 1s ease-in-out 4}
+.tortie-party .tortie-wave{transform-origin:90% 80%;animation:tortie-wave .5s ease-in-out 8}
+.tortie-confetti{position:absolute;left:calc(4% + var(--i)*6%);top:0;font-size:17px;font-style:normal;color:var(--color);animation:tortie-confetti 2s calc(var(--i)*-.12s) 2 both;z-index:2;pointer-events:none}
+#dialogEmoji:has(.tortie-celebration){font-size:inherit}
+@keyframes tortie-blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.1)}}
+@keyframes tortie-breathe{50%{transform:translateY(-2px) rotate(-1deg)}}
+@keyframes tortie-walk{to{transform:translateY(-4px) rotate(3deg)}}
+@keyframes tortie-step{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes tortie-wave{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(55deg)}50%{transform:rotate(25deg)}}
+@keyframes tortie-dance{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(6deg)}}
+@keyframes tortie-party{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-22px) rotate(-9deg)}60%{transform:translateY(-10px) rotate(9deg)}80%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes tortie-heart{0%{opacity:0;transform:translateY(14px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1.1)}}
+@keyframes tortie-confetti{0%{opacity:0;transform:translateY(-12px) rotate(0)}15%,75%{opacity:1}100%{opacity:0;transform:translateY(160px) rotate(180deg)}}
+@media(max-width:540px){.map-tortie{width:62px}.tortie-stage{height:145px}.tortie-stage>.tortie-art{width:180px}.tortie-caption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.tortie-art *,.tortie-hearts,.tortie-confetti{animation:none!important}.tortie-confetti{top:calc(8px + (var(--i) - 8)*4px)}.tortie-hearts{opacity:1}}

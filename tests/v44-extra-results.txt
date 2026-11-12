@@ -1,0 +1,12 @@
+✔ directional, fragile and filtered bays reject prohibited drops (24.382581ms)
+✔ one-item pockets reject nonexistent slots and reveal their hidden stock (1.12958ms)
+✔ corrupt or non-object preferences do not prevent game startup (5.697304ms)
+✔ valid existing preferences remain available (0.930303ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1070.140318

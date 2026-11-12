@@ -1,0 +1,26 @@
+{
+  "name": "sortie-tortie",
+  "version": "7.15.1",
+  "private": true,
+  "description": "Original offline sorting game for web and iOS",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:ios": "node tools/prepare-ios.mjs",
+    "sync:ios": "npm run build:ios && cap sync ios",
+    "open:ios": "cap open ios",
+    "test:ios": "node --test tests/v53-native.test.cjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.0",
+    "@capacitor/ios": "8.6.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/clipboard": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0",
+    "esbuild": "^0.25.0"
+  }
+}

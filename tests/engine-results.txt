@@ -1,0 +1,31 @@
+✔ 36 campaign puzzles have executable legal solutions without rescue (3540.351657ms)
+✔ 100 additional seeds are deterministic and independently completable (11891.196562ms)
+✔ a single empty front slot leaves hidden stock unchanged (1.376982ms)
+✔ emptying the entire front row reveals the next row (1.980234ms)
+✔ matching requires three identical products on the same shelf (1.724518ms)
+✔ a full-shelf swap can clear both participating rows (1.611737ms)
+✔ partial-target swap is rejected without mutation; its empty slot accepts a move (1.648022ms)
+✔ same-shelf swaps are supported; invalid and no-effect moves are rejected (1.214005ms)
+✔ locked work shelf opens at two matches and restored state retains its prior lock (1.548511ms)
+✔ complete hidden rows can cascade after reveal (1.471555ms)
+✔ undo restores board, score, layers and timer (85.526878ms)
+✔ 40 shuffles conserve all remaining products and have legal completions (5310.039955ms)
+✔ shuffle works with the final single triple (1.85233ms)
+✔ timer freezes, resumes, expires, and leaves calm mode untouched (2.719291ms)
+✔ malformed saves are rejected and valid snapshots round trip (21.254093ms)
+✔ rescue reduces inventory only by complete triples (41.165535ms)
+✔ solver excavation stops at a newly revealed row on a partial shelf (2.576616ms)
+✔ 84 new campaign boards and alternate seeds replay their stored legal witnesses (600.11881ms)
+✔ hard chapters support solver hints, reshuffle, undo and valid saves (3255.770591ms)
+✔ every campaign level has more shelves than the previous release (0.207795ms)
+✔ older saves and undo snapshots gain empty shelves without losing inventory or progress (2.307869ms)
+✔ all 60 conveyor stages retain legal completion witnesses and progressive configurations (207.249807ms)
+✔ mystery pockets reveal singly, cannot match alone, and survive undo/save/rescue (0.809203ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24991.555727

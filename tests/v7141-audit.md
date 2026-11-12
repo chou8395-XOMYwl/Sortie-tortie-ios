@@ -1,0 +1,4 @@
+# v7.14.1 scenery music
+Home plays existing Cloverlight Dance. All14maps and level portals select their own habitat track independently of the last played level. Map-to-level transitions in the same habitat retain the playing track. Home/map music controls share the saved music and volume preferences. Background/lock suspension remains active; gameplay pause and story dialogs pause music; home customization/shop/journal keep ambient music.
+
+Two targeted routing/track tests passed. Browser verified safari MP3 advancing, return to home selected Cloverlight MP3 and advanced, and music toggle paused media. Initial immediate navigation during first activation interrupted playback; subsequent Play succeeded. Physical iPhone audio not tested. Browser autoplay restrictions still require a first interaction.

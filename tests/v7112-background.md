@@ -1,0 +1,2 @@
+# v7.11.2 — Safari background seam
+Moved the storybook gradient from the fixed body to the root canvas. Body is transparent in gameplay and journey pages. Root gradient uses the large viewport height with a vh fallback, scroll attachment, no repeat, and a matching cream base. This decouples background painting from the fixed body's dynamic height and safe-area padding. No game geometry, save data, audio or mechanics changed. Physical iPhone Home Screen rendering requires user verification.

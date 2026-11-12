@@ -1,0 +1,52 @@
+/* Habitat clearings preserve the original slots and pointer geometry. */
+.shelf{background:linear-gradient(150deg,#fff8dc,#e8efd3);border-color:#b5c69d}.shelf:after{background:linear-gradient(#b4c99c,#86a97f);border-color:#6c8d68}.product,.product.empty{background:transparent!important}.product.empty:after{content:none!important}.rescue-progress{padding:14px;border:1px solid #d7ddc4;border-radius:24px;background:#fffbee;margin:12px 0}.rescue-progress h3{margin:0}.rescue-progress p{margin:7px 0}.rescue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}.rescue-friend{padding:8px;border-radius:16px;background:#e9e6ec;border:1px solid #d6cddd;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:space-between;min-height:132px}.rescue-friend.freed{background:#eef5d9;border-color:#b7cd9d}.rescue-friend svg{display:block;width:100%;height:66px}.rescue-friend small{display:block;font-size:11px;line-height:1.28;overflow-wrap:anywhere}.rescue-progress progress{width:100%;accent-color:#799f68}.rescue-journal summary{padding:12px;cursor:pointer}.rescue-journal .rescue-grid{grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}.rescue-journal .btn{min-height:78px;padding:12px 10px;white-space:normal;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center}.map-friends{display:flex;justify-content:center;gap:4px;padding:4px 12px;background:#f5f5df;border-radius:18px}.map-friends svg{width:min(9%,62px);height:70px;animation:friend-sway 3s ease-in-out infinite alternate}.rescue-portal .portal-orb{outline:3px solid #d5b65e}.story-dialog{width:min(100%,480px);text-align:center;padding:20px}.story-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px}.story-top .btn{font-size:11px;padding:10px}.story-stage{height:220px;position:relative;border-radius:24px;overflow:hidden;border:1px solid #cdd5bd}.story-stage:after{content:'';position:absolute;bottom:-35px;left:-10%;width:120%;height:90px;background:#9eb585;border-radius:50%;z-index:0}.story-stage svg{width:100%;height:100%}.story-tortie,.story-tangle,.story-animal,.story-transform{position:absolute;bottom:25px;width:43%;height:145px;z-index:2}.story-tortie{left:3%;height:110px}.story-tangle,.story-animal,.story-transform{right:4%}.story-tangle{height:110px}.story-book{position:absolute;left:45%;top:50%;font-size:40px;color:#b89a52}.story-ribbon{position:absolute;right:8%;top:40px;width:36%;height:140px;border:3px dashed #9885b2;border-radius:50%;z-index:3;transform:rotate(-12deg)}.story-transform>div{position:absolute;inset:0}.freedom .before{animation:spell-fade 1.2s both}.freedom .after{animation:friend-free 1.4s both}.story-sparkles{position:absolute;inset:25px 0 auto;color:#c6a95c;letter-spacing:18px;font-size:28px;animation:friend-free 1.6s both}.story-friends{position:absolute;bottom:4px;left:3%;right:3%;display:flex;z-index:3}.story-friends svg{width:10%;height:75px}.homecoming .story-tortie,.homecoming .story-tangle{bottom:70px}.story-dialog h2{font-size:24px;margin:12px 0}.story-dialog>p{font-size:14px;line-height:1.55}.story-dialog #storyNext{width:100%}.story-dialog .journey-eyebrow{font-size:11px}.rescue-note{font-size:13px;color:#6b617a}.rescue-journal button{cursor:pointer}body[data-habitat=coast] .shelf{background:linear-gradient(140deg,#fff4d9,#d4edf0)}body[data-habitat=crystal] .shelf,body[data-habitat=moon] .shelf{background:linear-gradient(140deg,#f5eaff,#e3dcf3)}body[data-habitat=snow] .shelf,body[data-habitat=sky] .shelf{background:linear-gradient(140deg,#fffefa,#dceef7)}body[data-habitat=desert] .shelf{background:linear-gradient(140deg,#fff0cc,#f2d4a5)}
+@keyframes spell-fade{0%,20%{opacity:1}100%{opacity:0;transform:scale(.8)}}@keyframes friend-free{0%,35%{opacity:0;transform:translateY(15px) scale(.75)}75%{opacity:1;transform:translateY(-12px) scale(1.08)}100%{opacity:1;transform:none}}@keyframes friend-sway{to{transform:translateY(-4px) rotate(2deg)}}
+@media(max-height:600px){.story-stage{height:145px}.story-tortie,.story-tangle{height:75px}.story-animal,.story-transform{height:110px;bottom:10px}.story-dialog{padding:12px}.story-dialog h2{font-size:19px;margin:5px}.story-dialog>p{font-size:12px;margin:7px}.story-top{margin-bottom:6px}.story-ribbon{top:10px;height:115px}}
+@media(prefers-reduced-motion:reduce){.story-stage *,.map-friends svg{animation:none!important}.freedom .before{display:none}}
+
+@media(max-width:540px){.rescue-journal .rescue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rescue-journal .btn{font-size:12px;min-height:74px;padding:12px 8px}.rescue-progress .rescue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rescue-friend{min-height:124px}}
+
+/* v7.1: Journal cards are the controls; do not repeat a second wall of replay buttons. */
+.rescue-progress .rescue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.rescue-progress .rescue-friend{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;min-height:142px;padding:10px 6px 9px;border:1px solid #d5d9c8;border-radius:18px;background:#f2eff1;text-align:center;box-shadow:inset 0 2px 0 #ffffffa8}
+.rescue-progress .rescue-friend.freed{background:#f1f7e6;border-color:#bad2ad}
+.rescue-progress .rescue-friend svg{display:block;flex:none;width:100%;max-width:86px;height:85px;overflow:visible}
+.rescue-progress .rescue-friend-name{font-size:12px;font-weight:750;color:#426151;line-height:1.23;min-height:2.45em;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
+.rescue-progress .rescue-friend-meta{font-size:10px;line-height:1.35;color:#777185;margin-top:auto;padding-top:4px}
+.rescue-progress button.rescue-friend-action{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.rescue-progress button.rescue-friend-action:disabled{opacity:1;cursor:default;color:inherit}
+.rescue-progress button.rescue-friend-action.freed{cursor:pointer}
+.rescue-progress button.rescue-friend-action.freed:active{transform:scale(.98)}
+.rescue-progress button.rescue-friend-action.freed .rescue-friend-meta{color:#4e7b59;font-weight:800}
+.rescue-journal{margin-top:8px;border-top:1px solid #e0e4d5}
+.rescue-journal summary{font-size:13px;font-weight:750;line-height:1.5;color:#4d6856;padding:13px 4px;list-style-position:inside}
+.rescue-journal .rescue-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#petProgressContent>#replayOpening{width:100%;margin:4px 0 10px;min-height:44px}
+#petProgressDialog .dialog{max-width:520px}
+@media(max-width:540px){.rescue-progress .rescue-grid,.rescue-journal .rescue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rescue-progress .rescue-friend{min-height:156px;padding:10px 7px}.rescue-progress .rescue-friend svg{height:93px;max-width:95px}.rescue-progress .rescue-friend-name{font-size:13px}.rescue-progress .rescue-friend-meta{font-size:11px}}
+
+/* Explicit progress treatment avoids browser-default black tracks on iOS/Chromium. */
+.rescue-progress progress{appearance:none;-webkit-appearance:none;height:10px;border:0;border-radius:999px;overflow:hidden;background:#e1e8d7;vertical-align:middle}
+.rescue-progress progress::-webkit-progress-bar{background:#e1e8d7;border-radius:999px}
+.rescue-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#8cac75,#56856a);border-radius:999px}
+.rescue-progress progress::-moz-progress-bar{background:linear-gradient(90deg,#8cac75,#56856a);border-radius:999px}
+
+
+.rescue-friend-blurb{display:block;font-size:10px;line-height:1.3;color:#7a7484;margin-top:4px;overflow-wrap:anywhere}
+.rescue-friend.freed .rescue-friend-blurb{color:#577157}
+#victoryMoments{margin:10px 0 12px;padding:12px 14px;border-radius:18px;border:1px solid #dfd7bb;background:linear-gradient(180deg,#fff9ef 0%,#f4f3e2 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+#victoryBadgeLine{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6d7954}
+#victoryPreview{display:flex;justify-content:center;align-items:center;min-height:86px;margin-bottom:6px}
+#victoryPreview svg{width:96px;height:96px}
+#victoryPreview .tortie-celebration{transform:scale(.82)}
+#victoryReward{margin:0;font-size:12px;line-height:1.45;color:#5f5b66}
+.habitat-restoration{margin-top:8px}
+
+/* Living miniature habitats: motion never intercepts portal input. */
+.habitat-resident{pointer-events:none;transform-box:fill-box;transform-origin:center bottom;animation:resident-breathe 3.2s ease-in-out infinite;animation-delay:var(--resident-delay,0s)}
+.habitat-resident.resident-flutter{animation-name:resident-flutter;animation-duration:2.6s}
+@keyframes resident-breathe{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -2px;rotate:2deg}}
+@keyframes resident-flutter{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -7px;rotate:4deg}}
+.rescue-friend{background:linear-gradient(145deg,#fff7e5,#edf5ff);border-color:#c7d8ed;box-shadow:inset 0 2px 0 #fff,0 4px 10px #6257800d}
+.rescue-friend.freed{background:linear-gradient(145deg,#fff5bd,#d9f6d1)}
+@media(prefers-reduced-motion:reduce){.habitat-resident,.habitat-resident.resident-flutter{animation:none}}

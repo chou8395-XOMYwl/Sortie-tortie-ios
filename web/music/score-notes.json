@@ -1,0 +1,146 @@
+{
+  "version": "7.14.0",
+  "credits": "Original compositions and synthesized instruments. No third-party samples.",
+  "tracks": [
+    {
+      "habitat": 0,
+      "title": "Cloverlight Dance",
+      "bpm": 88,
+      "seconds": 87.27,
+      "lead": "flute",
+      "peak": 0.73,
+      "rms": 0.179,
+      "sha256": "d7a9eab093296bbb66e4089713450a8c38a160a5a4300309e9528c985150ec29"
+    },
+    {
+      "habitat": 1,
+      "title": "Apricot Sunbeams",
+      "bpm": 96,
+      "seconds": 80.0,
+      "lead": "marimba",
+      "peak": 0.73,
+      "rms": 0.1436,
+      "sha256": "49ef9eedf53fe23ffd343c0c479c9d317b4b268c489097a24ebbf57bf4eaa269"
+    },
+    {
+      "habitat": 2,
+      "title": "Lanterns in the Moss",
+      "bpm": 82,
+      "seconds": 93.66,
+      "lead": "celesta",
+      "peak": 0.73,
+      "rms": 0.1538,
+      "sha256": "669acbdd5fe984dee54873fd1e9da6c0ffd6ffdfa97dcf128424c2c0c95f0ecb"
+    },
+    {
+      "habitat": 3,
+      "title": "Pearlwater Postcard",
+      "bpm": 92,
+      "seconds": 83.48,
+      "lead": "marimba",
+      "peak": 0.73,
+      "rms": 0.1379,
+      "sha256": "424c909439580160de23ab59ed170d46804b65ac00d512a076f39a3f19134986"
+    },
+    {
+      "habitat": 4,
+      "title": "A Thousand Tiny Stars",
+      "bpm": 76,
+      "seconds": 101.05,
+      "lead": "celesta",
+      "peak": 0.73,
+      "rms": 0.1495,
+      "sha256": "1f09cd5d506da26e9c2ae836e7c7ea29b60b8a101166f2104dcd995ac5e69a39"
+    },
+    {
+      "habitat": 5,
+      "title": "Maple Tea at Four",
+      "bpm": 86,
+      "seconds": 89.3,
+      "lead": "piano",
+      "peak": 0.73,
+      "rms": 0.155,
+      "sha256": "fdf2c539aca4718c5a9a5b92af76ba1651fde7784263ad02e51aa04cb9775090"
+    },
+    {
+      "habitat": 6,
+      "title": "Snowbell Wishes",
+      "bpm": 80,
+      "seconds": 96.0,
+      "lead": "bells",
+      "peak": 0.73,
+      "rms": 0.1495,
+      "sha256": "d0fbe808fe964e6a0bbe609438521ee318f25a35697cecdafbe4cde1af2ddae1"
+    },
+    {
+      "habitat": 7,
+      "title": "Saffron Moonrise",
+      "bpm": 94,
+      "seconds": 81.7,
+      "lead": "flute",
+      "peak": 0.73,
+      "rms": 0.1703,
+      "sha256": "eaec776c7ae76cd569e1dc793e6152a8b2cf5ec710ee2a35262a4481363921a8"
+    },
+    {
+      "habitat": 8,
+      "title": "Cloudberry Carousel",
+      "bpm": 98,
+      "seconds": 78.37,
+      "lead": "harp",
+      "peak": 0.73,
+      "rms": 0.1537,
+      "sha256": "9a8d58cb82c7da89901f3a132ef8f32c8f0114d063e6be8f9d30304603fced6c"
+    },
+    {
+      "habitat": 9,
+      "title": "Moonflower Lullaby",
+      "bpm": 74,
+      "seconds": 103.78,
+      "lead": "piano",
+      "peak": 0.73,
+      "rms": 0.1492,
+      "sha256": "66f447fa71155f8103c226221033a6d083bdecf54832c8ddf07321090f628002"
+    },
+    {
+      "habitat": 10,
+      "title": "Acacia Sunrise",
+      "bpm": 98,
+      "seconds": 78.37,
+      "lead": "marimba",
+      "peak": 0.73,
+      "rms": 0.1358,
+      "sha256": "5893b256f31e76b2ee49706e4e0c21ea892143e08e83212622a4e17b0f72ac74"
+    },
+    {
+      "habitat": 11,
+      "title": "Velvet Paw Waltz",
+      "bpm": 90,
+      "seconds": 85.33,
+      "lead": "piano",
+      "peak": 0.73,
+      "rms": 0.155,
+      "sha256": "e5983440565a5adfb67fad8775cab2dcea8fbac2ddfd2a5369171804f8701adf"
+    },
+    {
+      "habitat": 12,
+      "title": "Willow Walkies",
+      "bpm": 104,
+      "seconds": 73.85,
+      "lead": "flute",
+      "peak": 0.73,
+      "rms": 0.1595,
+      "sha256": "cd92b9637ac696fcf6a5351ccaeaf710d67c2a67e2cf7b9749fac69839ae5166"
+    },
+    {
+      "habitat": 13,
+      "title": "Starlore Reverie",
+      "bpm": 84,
+      "seconds": 91.43,
+      "lead": "celesta",
+      "peak": 0.73,
+      "rms": 0.1504,
+      "sha256": "31fdebcad4971408dfe8b5bb6c3d978d7be7484e23832cec935e26e9874460f2"
+    }
+  ]
+}

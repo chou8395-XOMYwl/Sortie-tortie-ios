@@ -1,0 +1,12 @@
+✔ Play publishes a true playback state after creating its scheduler (7.78378ms)
+✔ volume persists in the graph, clamps invalid values and mutes at zero (2.784172ms)
+✔ interruption clears stale scheduling and a new gesture restores playback (3.772956ms)
+✔ all 17 arrangements schedule through the music bus without duplicate timers (4.760478ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.091758

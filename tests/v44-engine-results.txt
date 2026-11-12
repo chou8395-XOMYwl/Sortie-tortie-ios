@@ -1,0 +1,9 @@
+Checked 100/800
+Checked 200/800
+Checked 300/800
+Checked 400/800
+Checked 500/800
+Checked 600/800
+Checked 700/800
+Checked 800/800
+{"levels":800,"solutions":1600,"moves":228431,"result":"PASS"}

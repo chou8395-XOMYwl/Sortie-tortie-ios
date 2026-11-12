@@ -1,0 +1,13 @@
+{
+  "appId": "com.sortietortie.game",
+  "appName": "Sortie-Tortie",
+  "webDir": "native-web",
+  "backgroundColor": "#e5edce",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#e5edce",
+    "allowsLinkPreview": false
+  }
+}

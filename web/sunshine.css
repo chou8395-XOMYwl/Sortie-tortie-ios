@@ -1,0 +1,36 @@
+/* Brighter vector art without changing board geometry. */
+:root{--ink:#483455;--muted:#705b7a;--line:#e6bee1;--green:#69aa64}
+body{background:radial-gradient(ellipse at 0 0,#ffe1f1,transparent 60%),radial-gradient(ellipse at 100% 80%,#d5f7b9,transparent 60%),#fffcef}
+.product-art svg,.drag-ghost svg{filter:saturate(1.28) contrast(1.05)}
+.region-panorama svg,.region-card svg,.trail-decoration svg{filter:saturate(1.4) contrast(1.06)}
+.tortie-art{filter:saturate(1.25)}
+body.play-fixed .shelf{background:linear-gradient(#fff4d0,#ffe0bb);border-color:#eeb5a5;box-shadow:inset 0 3px 0 #fffbed,0 3px 6px #9a58821c}
+body.play-fixed .board-outer{background:linear-gradient(140deg,#f3ffe4,#fff1fb 65%,#ffefdc);border-color:#b6dba6}
+body.play-fixed .product.empty{background:#fff9ef80;border-color:#d5afc5}
+.pet-progress{margin:12px 0;padding:13px 16px;border:2px solid #ecc770;border-radius:22px;background:linear-gradient(120deg,#fff9d9,#fff0f6);color:#67455b;text-align:left}
+.pet-progress-head{display:flex;align-items:center;gap:10px}.pet-progress-art{display:flex;flex:0 0 80px;height:62px}.pet-progress-art svg{width:42px;height:60px;filter:saturate(1.2)}
+.pet-progress strong{display:block;font-size:14px}.pet-progress p{font:12px/1.45 ui-rounded,system-ui;margin:4px 0}.pet-progress progress{display:block;width:100%;height:12px;accent-color:#d18a30;margin:8px 0 4px}.pet-milestones{display:flex;gap:10px;flex-wrap:wrap;font-size:11px}.pet-milestones span{flex:1 1 120px;background:#ffffff90;border-radius:10px;padding:7px}
+.pet-map-open{border:0;background:none;color:#71503b;font-weight:700;text-decoration:underline;cursor:pointer;padding:5px 0}
+#victoryPun{color:#90632b;font-weight:700;font-size:14px;margin:4px 0 10px}
+#endPets .pet-progress{padding:8px 12px;margin:8px 0}#endPets .pet-progress-art{height:42px;flex-basis:60px}#endPets .pet-progress-art svg{height:42px;width:32px}#endPets .pet-milestones{display:none}
+#petProgressDialog .dialog{max-width:470px}#petProgressDialog h2{font-size:25px}
+body.play-fixed #petModeBtn{background:#fff0b6;border-color:#d9ae56;color:#755126}
+@media(max-height:600px){#endPets .pet-progress-art{display:none}#endPets .pet-progress{padding:6px 10px}#endPets .pet-progress p{font-size:11px}}
+
+/* Buddy studio: preview changes without altering the current companion. */
+.map-buddy-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.map-buddy-actions button{flex:1;min-height:44px}
+.tortie-editor{max-width:480px!important;text-align:left}.tortie-editor h2{text-align:center}.tortie-preview{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse,#fff2ba,transparent 70%);min-height:150px}.tortie-preview svg{width:170px;height:140px}.tortie-preview strong{color:#67527b;font-size:19px}.tortie-editor label{display:block;font-weight:700;font-size:14px}.tortie-editor input,.tortie-editor select{box-sizing:border-box;width:100%;min-height:44px;border:2px solid #e5cce5;background:#fffaf3;border-radius:12px;padding:8px;color:#594368;font:inherit}.tortie-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tortie-editor-actions{display:flex;gap:8px;flex-wrap:wrap}.tortie-editor-actions button{flex:1;min-height:44px}.mechanic-tip{padding:12px;background:#fff1c7;border-radius:14px}.map-tortie>span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-height:650px){.tortie-preview{min-height:80px}.tortie-preview svg{height:80px;width:100px}.tortie-options{gap:6px}}
+
+.pet-progress progress{appearance:none;-webkit-appearance:none;border:0;background:#eadfca;border-radius:10px;overflow:hidden;height:10px}.pet-progress progress::-webkit-progress-bar{background:#eadfca;border-radius:10px}.pet-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#83bc7e,#e5bd52);border-radius:10px}.pet-progress progress::-moz-progress-bar{background:#83bc7e;border-radius:10px}
+
+#transferCode{width:100%;box-sizing:border-box;resize:vertical;border:2px solid #dcc6df;border-radius:12px;padding:10px;font:12px monospace;background:#fffaf5;color:#594368}#transferDialog .dialog{max-width:520px}.transfer-actions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.transfer-actions button{flex:1;min-height:44px}#transferStatus{overflow-wrap:anywhere}#hapticsOption{padding:12px}#hapticsOption input{width:20px;height:20px;vertical-align:middle}
+
+/* Identical icon box on stationary shelves, vertical tracks and pockets. */
+body #board .product-art{width:var(--uniform-good-width,48px)!important;height:var(--uniform-good-height,60px)!important;max-width:none!important;max-height:none!important;min-width:0!important;flex:none;position:absolute;left:50%;top:50%;translate:-50% -50%;align-self:center;justify-self:center}
+body #board .product,body #board .product.empty{background:transparent!important;background-image:none!important;box-shadow:none}
+body #board .product.empty{border-color:transparent!important}
+
+body #board .product{position:relative}
+
+.tortie-editor{max-height:calc(100dvh - 40px);overflow-y:auto}.tortie-editor-actions{flex-wrap:wrap}.tortie-editor-actions button{min-height:42px}.tortie-preview .tortie-caption{font-size:13px}

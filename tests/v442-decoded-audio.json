@@ -1,0 +1,104 @@
+[
+  {
+    "file": "world-0.mp3",
+    "seconds": 20.0,
+    "rms": 0.1254,
+    "peak": 0.684
+  },
+  {
+    "file": "world-1.mp3",
+    "seconds": 17.142857142857142,
+    "rms": 0.12,
+    "peak": 0.6832
+  },
+  {
+    "file": "world-10.mp3",
+    "seconds": 15.0,
+    "rms": 0.128,
+    "peak": 0.6832
+  },
+  {
+    "file": "world-11.mp3",
+    "seconds": 18.823537414965987,
+    "rms": 0.1269,
+    "peak": 0.684
+  },
+  {
+    "file": "world-12.mp3",
+    "seconds": 26.666666666666668,
+    "rms": 0.1212,
+    "peak": 0.684
+  },
+  {
+    "file": "world-13.mp3",
+    "seconds": 16.27120181405896,
+    "rms": 0.1221,
+    "peak": 0.6839
+  },
+  {
+    "file": "world-14.mp3",
+    "seconds": 13.521133786848072,
+    "rms": 0.1373,
+    "peak": 0.6832
+  },
+  {
+    "file": "world-15.mp3",
+    "seconds": 17.142857142857142,
+    "rms": 0.1244,
+    "peak": 0.6839
+  },
+  {
+    "file": "world-16.mp3",
+    "seconds": 14.545442176870749,
+    "rms": 0.1466,
+    "peak": 0.684
+  },
+  {
+    "file": "world-2.mp3",
+    "seconds": 22.325578231292518,
+    "rms": 0.116,
+    "peak": 0.6839
+  },
+  {
+    "file": "world-3.mp3",
+    "seconds": 22.857142857142858,
+    "rms": 0.1024,
+    "peak": 0.6836
+  },
+  {
+    "file": "world-4.mp3",
+    "seconds": 18.113197278911564,
+    "rms": 0.1326,
+    "peak": 0.684
+  },
+  {
+    "file": "world-5.mp3",
+    "seconds": 19.591836734693878,
+    "rms": 0.1088,
+    "peak": 0.6831
+  },
+  {
+    "file": "world-6.mp3",
+    "seconds": 16.55174603174603,
+    "rms": 0.1244,
+    "peak": 0.6818
+  },
+  {
+    "file": "world-7.mp3",
+    "seconds": 16.0,
+    "rms": 0.1227,
+    "peak": 0.6836
+  },
+  {
+    "file": "world-8.mp3",
+    "seconds": 24.615374149659864,
+    "rms": 0.1077,
+    "peak": 0.684
+  },
+  {
+    "file": "world-9.mp3",
+    "seconds": 18.46154195011338,
+    "rms": 0.1136,
+    "peak": 0.684
+  }
+]

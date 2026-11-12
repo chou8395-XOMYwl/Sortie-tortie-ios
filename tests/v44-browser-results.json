@@ -1,0 +1,23 @@
+{
+  "done": true,
+  "checked": 2400,
+  "failures": 0,
+  "problems": [],
+  "levels": 800,
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      1100,
+      850
+    ]
+  ],
+  "browser": "Chromium",
+  "date": "2026-10-31"
+}

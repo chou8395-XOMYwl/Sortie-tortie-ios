@@ -1,0 +1,12 @@
+✔ all 800 campaign routes finish with objectives at one second per move (11460.122848ms)
+✔ hard deadlines, thirds, undo, restore and rescue (117.141426ms)
+✔ basket retires after retrieval and undo restores it (16.637714ms)
+✔ route persists and closed bridge charges three seconds (57.601525ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12651.960385

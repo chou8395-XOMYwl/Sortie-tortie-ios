@@ -1,0 +1,5 @@
+const t=require('node:test'),a=require('node:assert/strict'),S=require('../web/shop.js'),T=require('../web/transfer.js');
+const records=Object.fromEntries(Array.from({length:40},(_,i)=>[i+1,{stars:3,bestSeconds:12}]));
+t('purchases deduct once, equipping is free, ratings remain untouched',()=>{let s=S.buy({},'knight',records);a.equal(S.balance(s,records),96);s=S.buy(s,'knight',records);a.equal(S.balance(s,records),96);s=S.buy(s,'aurora',records);a.equal(S.balance(s,records),64);a.equal(s.outfit,'knight');a.equal(s.effect,'aurora');a.equal(records[1].stars,3);a.throws(()=>S.buy({},'knight',{}));});
+t('duplicate and unknown inventory is sanitized; unowned equipment rejected',()=>{a.deepEqual(S.clean({owned:['knight','knight','oops'],effect:'aurora',outfit:'knight'}),{owned:['knight'],outfit:'knight',effect:null});});
+t('inventory and equipment survive progress export/import',()=>{const shop=S.buy(S.buy({},'knight',records),'fireflies',records),save={level:40,unlocked:41,clearedLevels:Array.from({length:40},(_,i)=>i+1),levelRecords:records,shop};const out=T.decode(T.encode(save));a.deepEqual(out.shop,shop);a.equal(S.balance(out.shop,out.levelRecords),84);});

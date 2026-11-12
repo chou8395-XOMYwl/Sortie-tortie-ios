@@ -1,0 +1,4 @@
+# v7.12.0 — cozy home
+Default empty-hash launch and #home open the home screen. Explicit map/level/play links retain their routes. Home shows current customized Tortie with gentle walking/firefly animations, earned stars, freed residents, map navigation, customization, rescue journal, continue-level and transfer controls. Map header and gameplay menu provide a home link. Existing save key/schema and earned stars preserved; no spending system or shop introduced. Reduced motion stops home animations.
+
+Browser QA at 390x780: opening scene skip returns home; customization opens and Save buddy returns home; rescue journal opens with all ten habitats; maps open and Home returns to the home screen. Visual home fit checked. Native/physical iPhone verification not performed. Source syntax and existing save/progress/Tortie tests checked.

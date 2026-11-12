@@ -1,0 +1,34 @@
+body.home-open{position:fixed;inset:0;height:100dvh;overflow:hidden;overscroll-behavior:none}
+body.home-open #journey{height:100%;max-width:620px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(10px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.cozy-home{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(110px,1fr) auto auto auto auto;gap:10px;color:#45644e;text-align:center}
+.home-heading h1{margin:0;line-height:1}.home-heading .sortie-wordmark{display:block;width:min(100%,330px);height:60px;margin:auto}.home-heading p{font-size:12px;margin:3px 0 2px;letter-spacing:.05em}
+.home-glade{position:relative;min-height:0;overflow:hidden;border-radius:48% 48% 25px 25px;isolation:isolate;background:linear-gradient(#cedee9,#f8e4bb 48%,#a6cf95);box-shadow:inset 0 0 0 2px #fff9de,0 5px 22px #5979581c}
+.home-landscape{position:absolute;inset:0;opacity:.92}.home-landscape>svg{width:100%;height:100%;object-fit:cover}
+.home-wander{position:absolute;left:35%;bottom:15%;width:34%;max-width:155px;animation:home-roam 19s ease-in-out infinite}
+.home-tortie{filter:drop-shadow(0 8px 4px #355b5133);animation:home-bob .65s ease-in-out infinite alternate}.home-tortie .tortie-foot.front{animation:tortie-step .65s infinite alternate}.home-tortie .tortie-foot.back{animation:tortie-step .65s -.65s infinite alternate}
+.home-glade-caption{position:absolute;bottom:9px;left:0;right:0;font-size:12px;color:#385a40;text-shadow:0 1px #fff9de}
+.home-firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff7a3;box-shadow:0 0 9px 3px #fffba8;pointer-events:none;animation:home-glow 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+.home-welcome{margin:0;font-size:17px}.home-progress{display:flex;justify-content:center;gap:20px;font-size:12px}.home-progress span:first-child{color:#99722e}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.home-actions a,.home-actions button{font:inherit;text-decoration:none;min-height:66px;padding:12px 8px;border:1px solid #d3d8bb;border-radius:18px;color:#48634b;background:#fffbed;box-shadow:0 3px #dce2cb;cursor:pointer}.home-actions small{display:block;font-size:11px;margin-top:5px;font-weight:400}.home-actions button>span{margin-right:4px;color:#b48d64}.home-actions .home-primary{grid-column:1/-1;background:#50765b;color:#fff9df;border-color:#42614b;box-shadow:0 3px #35543f;font-size:19px;padding:13px 8px}.home-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}.home-footer a,.home-footer button{color:#596b55;font:inherit;font-size:12px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:7px 0}.home-actions :focus-visible,.home-footer :focus-visible{outline:3px solid #9e77b7;outline-offset:3px}
+@keyframes home-roam{0%,100%{transform:translateX(-48%)}40%,55%{transform:translateX(55%)}75%{transform:translateX(10%)}}
+@keyframes home-bob{to{transform:translateY(-4px) rotate(2deg)}}
+@keyframes home-glow{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-12px)}}
+@media(max-height:700px){.cozy-home{gap:6px}.home-heading .sortie-wordmark{height:44px}.home-actions a,.home-actions button{min-height:54px;padding:8px}.home-actions small{margin-top:3px}.home-welcome{font-size:15px}.home-progress{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.cozy-home *{animation:none!important}}
+body.home-open:has(dialog[open]) .cozy-home *,body.portrait-required .cozy-home *{animation-play-state:paused!important}
+/* The home glade is Tortie's peaceful resting place, outside rescue encounters. */
+.home-landscape .habitat-resident{display:none}
+
+/* Turn the shared rig as Tortie changes direction; keep text unmirrored. */
+.home-tortie>.tortie-art{animation:home-facing 19s steps(1,end) infinite}
+@keyframes home-facing{0%,48%{transform:scaleX(1)}49%,98%{transform:scaleX(-1)}99%,100%{transform:scaleX(1)}}
+.home-welcome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.home-progress{gap:8px}.home-progress>span{padding:7px 10px;border-radius:18px;background:#fffbedb8;border:1px solid #dbe1c9}
+.home-footer a,.home-footer button{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 4px}
+.home-actions a,.home-actions button{transition:transform .15s,box-shadow .15s}.home-actions a:active,.home-actions button:active{transform:translateY(2px);box-shadow:0 1px #dce2cb}
+@media(max-width:360px){body.home-open #journey{padding-left:10px;padding-right:10px}.home-actions button{font-size:13px}.home-progress{font-size:10px}.home-progress>span{padding:6px 8px}}
+@media(max-height:600px){.cozy-home{gap:4px;grid-template-rows:auto minmax(64px,1fr) auto auto auto auto}.home-heading p{display:none}.home-actions small{display:none}.home-actions a,.home-actions button{min-height:44px}.home-progress>span{padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.cozy-home *{animation:none!important;transition:none!important}}
+
+.ambient-music{min-width:52px;min-height:44px;border:1px solid #cbd7bb;border-radius:14px;background:#eff5e5;color:#486b54;font-family:inherit;font-weight:600;font-size:12px;line-height:1.1;padding:8px;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.journey-header .journey-brand{flex:1;min-width:0}.journey-header .journey-brand svg{max-width:100%}.journey-header{gap:8px}.home-footer .ambient-music{text-decoration:none;padding:8px}

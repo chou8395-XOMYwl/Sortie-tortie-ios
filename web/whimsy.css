@@ -1,0 +1,84 @@
+/* Cozy storybook fantasy · designed for original Sortie-Tortie source.
+   PURELY DECORATIVE: do not change belt geometry, product hit targets, or board layout. */
+:root {
+ --cream:#fff8f7;--ink:#574b5e;--muted:#84728c;--green:#8d9e73;--dark:#615475;
+ --leaf:#f0f8e5;--line:#ead9e8;--wood:#b98c81;
+ --shadow:0 12px 25px rgba(110,80,128,.105),0 2px 0 rgba(255,255,255,.9) inset;
+ --world-accent:#95bc9c;--world-soft:#f4fae9;
+}
+html {font-family:ui-rounded,'Trebuchet MS',system-ui,-apple-system,sans-serif}
+body {
+ background:radial-gradient(ellipse 66% 30% at 0% 0%,#ffe4ec 0%,transparent 85%),radial-gradient(ellipse 50% 30% at 100% 32%,#e5e6ff 0%,transparent 90%),radial-gradient(ellipse 70% 36% at 6% 95%,#e4f4dc 0%,transparent 95%),#fff9f5;
+ color:var(--ink);
+}
+.brand-icon{border-radius:18px;background:linear-gradient(145deg,#fff6d4,#e2f2df);box-shadow:0 4px 0 #ddcfb7,0 9px 20px #6d608b16}
+.brand h1{font-family:Georgia,serif;letter-spacing:-.5px;color:#746080;font-weight:750}
+.brand small{color:#a38ba8;letter-spacing:2px}
+.pill-btn,.tool,.chapter-tab,.quick-picks button{transition:background-color .15s,box-shadow .15s,border-color .15s}
+.pill-btn {background:linear-gradient(160deg,#fffefb,#f9eef8);color:#6e5c7c;border:1.5px solid #e9d6e6;box-shadow:0 3px 0 #ead5e7,0 4px 9px #6f56880d;font-weight:800}
+.pill-btn:hover{background:#fff0f6;border-color:#cfb1d0}
+.pill-btn:active,.tool:active{box-shadow:0 1px 0 #dcc5de;transform:translateY(1px)}
+#petModeBtn{background:linear-gradient(140deg,#fff9de,#ffe9f1);border-color:#ebccd0;color:#8d607f}
+.hero{position:relative;overflow:hidden;border:2px solid #efdded;background:linear-gradient(155deg,#fffefa 0%,#fff9fb 61%,var(--world-soft) 140%);border-radius:26px;box-shadow:var(--shadow)}
+.hero:after{content:'✦  ·   ✧   ·  ✿';position:absolute;top:12px;right:20px;color:#ddbbd5;opacity:.5;font-size:18px;pointer-events:none}
+.hero h2{font-family:Georgia,serif;font-weight:700;color:#705874}
+.eyebrow{color:#ab83a4;letter-spacing:1.7px}
+.clock{background:linear-gradient(160deg,#fff6df,#ffe7f1);border:2px solid #f2d9d2;box-shadow:0 4px 0 #e9d1d2;border-radius:17px}
+.clock strong{color:#947191}
+.stat{background:linear-gradient(135deg,#fff4f4,#f5f3ff);border:1px solid #f0e5ef;box-shadow:inset 0 2px 0 #fff; border-radius:15px}
+.stat strong{color:#7a6584}
+.progress-track{background:#f0e3ed}
+.progress-fill{background:linear-gradient(90deg,#f2a8c7,#b4bbeb,#b4dfb6)}
+.toolbar{border:2px solid #ead9e9;background:linear-gradient(#fffefd,#fff7fb);border-radius:20px;box-shadow:0 5px 0 #ebdfeb,0 12px 20px #76588d0d}
+.tool{background:#fffaf6;border:1px solid #ead6dd;border-radius:13px;color:#766083;box-shadow:0 3px 0 #ead8e4;font-weight:800}
+.tool:hover:not(:disabled){background:#fff1f9}
+.board-outer{position:relative;isolation:isolate;border:2px solid #efdcf0;background:linear-gradient(160deg,var(--world-soft),#fbf5ff 54%,#fceced);border-radius:26px;box-shadow:0 7px 0 #e4d3e8,0 18px 35px #7b608c1a;overflow:hidden}
+.board-outer:before{content:'✦  ⋆  ✧';position:absolute;right:9px;top:5px;color:#bca0ce;letter-spacing:9px;font-size:13px;opacity:.6;pointer-events:none;z-index:0}
+.board-heading{position:relative;z-index:1}
+.board-heading h3{color:#7c5f8b;font-family:Georgia,serif;font-weight:700}
+.mode-badge{border-color:#e2c3dc!important;background:#fff5f9!important;color:#936c91!important}
+.music-btn{background:linear-gradient(160deg,#fff5dc,#ffebf5);border-color:#eacbd5;box-shadow:0 2px 0 #ead2d4}
+.music-btn[data-state=playing]:before{content:'✦ ';color:#d695a6}
+.shelves{position:relative;z-index:1}
+.shelf{background:linear-gradient(180deg,#fff0db 0%,#f6e5d9 48%,#f4decb 100%);border:1.5px solid #e0bcb4!important;box-shadow:0 4px 0 #dec4ba,inset 0 3px 0 #fffaf0,0 7px 10px #6f4d5310;border-radius:14px 14px 9px 9px;}
+.shelf:before{content:'✦';position:absolute;top:3px;left:6px;font-size:8px;color:#c99fbc;opacity:.55;pointer-events:none}
+.shelf-slab{background:linear-gradient(#ffdfbc,#d8a39f);border:1px solid #cf9c97;box-shadow:0 4px 0 #b98387,0 6px 6px #6c405929;border-radius:6px}
+.shelf-tag,.shelf-depth{color:#94758e;background:#fff3f3d9;border-color:#edcddd}
+.shelf-lock{background:repeating-linear-gradient(135deg,#fff2f1ee 0 8px,#f4e9ffee 8px 16px);color:#997c9b}
+.shelf-preview{filter:none;opacity:.20}
+.product-art{filter:drop-shadow(0 2px 1px #7155702b)}
+.product.empty{border:1px dashed #dbbfbf;background:#ffffff47}
+.product.drag-over{outline-color:#b1a4e6!important;background:#faf1ffad!important}
+.product.drop-blocked{outline-color:#d78096!important}
+.product.picked .product-art{filter:drop-shadow(0 3px 5px #e7a9c8)!important}
+.match-glow .product-art{animation:whimsy-pop .35s cubic-bezier(.18,1.4,.5,1)}
+@keyframes whimsy-pop{0%{transform:scale(.92)}55%{transform:scale(1.085)}100%{transform:scale(1)}}
+.board-outer.celebrate:after{content:'✦ ✧ ✷ ✦ ✧';pointer-events:none;position:absolute;top:16%;left:28%;color:#f1a2c5;text-shadow:0 0 9px #fff;font-size:28px;letter-spacing:15px;z-index:8;animation:float-sparkle .65s ease-out both}
+@keyframes float-sparkle{from{opacity:.8;transform:translateY(20px) scale(.7)}to{opacity:0;transform:translateY(-45px) scale(1.2)}}
+.conveyor-track{border-color:#d6b5cb;background:repeating-linear-gradient(90deg,#f2dce7 0 12px,#e6cbdc 12px 16px);box-shadow:inset 0 -6px #bf99b8,0 3px 0 #bba1ba}
+.conveyor-track[data-axis=vertical]{background:repeating-linear-gradient(0deg,#f2dce7 0 12px,#e6cbdc 12px 16px)}
+.mystery-pocket{background:linear-gradient(150deg,#fff1da,#fbe3ef)!important;border-color:#d9b1c3!important}
+.mystery-pocket:before{content:'✧';color:#cd9eb8}
+.chapter-tab{background:#fff5fa;border:1px solid #e9cfe1;color:#8b6589;box-shadow:0 3px 0 #ebdae9}
+.chapter-tab[aria-pressed=true]{background:linear-gradient(120deg,#9d8dc2,#bb98b0);border-color:#9587af;color:#fff}
+.level-choice{border-radius:12px;box-shadow:0 2px 0 #ead9e6}
+.level-choice.current{background:linear-gradient(135deg,#f8d9e9,#e1d9fa)}
+.dialog{border:2px solid #ebd7e6;border-radius:24px;background:linear-gradient(150deg,#fffdfc,#fff3fb 60%,#f1edff);box-shadow:0 18px 48px #64517926}
+.dialog h2{color:#7c608b}
+.contract-bar{border-color:#ebcdda;background:#fff4f6}
+#toast{border-radius:20px}
+@media(max-width:600px),(max-width:950px) and (max-height:500px){
+ body:not(.phone-details) .board-outer{border-radius:17px;box-shadow:0 3px 0 #e8d8e9}
+ body:not(.phone-details) .toolbar{border-radius:13px;box-shadow:none}
+ body:not(.phone-details) .toolbar .tool{box-shadow:none}
+ body:not(.phone-details) .shelf:before{display:none}
+ body:not(.phone-details) .product-art{filter:none}
+ body:not(.phone-details) .board-outer:before{display:none}
+ .music-btn{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.match-glow .product-art,.board-outer.celebrate:after{animation:none}}
+/* Subtle world identity without changing any puzzle layout dimensions. */
+.board-outer{border-top-color:var(--world-accent)}
+.music-btn[data-state=playing]{border-left:3px solid var(--world-accent)}
+
+.audio-settings{margin:18px 0;padding:14px;border:1px solid #e4d4df;border-radius:14px;text-align:left}.audio-settings label{display:flex;justify-content:space-between;font-weight:700}.audio-settings input{display:block;width:100%;height:40px;accent-color:#84759c}.audio-settings p{font-size:12px;line-height:1.5}.audio-settings .btn{width:100%;margin-top:8px}

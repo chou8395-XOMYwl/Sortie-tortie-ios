@@ -1,0 +1,23 @@
+✔ progress transfer preserves stars, unlocks, buddy and settings without an in-flight board (3.780018ms)
+✔ invalid transfer cannot replace progress (0.604009ms)
+✔ native app bundles local assets with no remote server (0.575896ms)
+✔ native lifecycle, haptics and safe import hooks are present (0.389288ms)
+✔ every customization survives normalization and produces distinct artwork (2.826368ms)
+✔ legacy profiles default new accessories without changing existing choices (0.135075ms)
+✔ woohoo schedules two voiced syllables through the volume bus and respects zero volume (0.665614ms)
+✔ background drops stale graph once; next tap rebuilds with saved volume (5.160925ms)
+✔ hung old resume does not block new effects or awaken retired context (1.048849ms)
+✔ repeated native/browser notifications keep one live graph and retain mute (1.994026ms)
+✔ interruption without a background notification gets a new graph (1.056876ms)
+✔ a previously unlocked context suspended by the OS is retired (1.15217ms)
+✔ hung foreground resume times out and the next tap can recover (701.054217ms)
+✔ running context with a stalled audio clock recovers and retains volume (2.062685ms)
+✔ manual restart preserves mute and retires the old output (1.455916ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 813.497291

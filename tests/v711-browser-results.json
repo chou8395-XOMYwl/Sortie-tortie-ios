@@ -1,0 +1,55 @@
+{
+  "phone5": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "boardBottom": 841,
+      "icon": 43
+    },
+    {
+      "viewport": [
+        375,
+        667
+      ],
+      "page": [
+        375,
+        667
+      ],
+      "boardBottom": 664,
+      "icon": 40
+    }
+  ],
+  "level176": {
+    "viewport": [
+      390,
+      844
+    ],
+    "icon": 31.2,
+    "overflow": false
+  },
+  "level800": {
+    "viewport": [
+      390,
+      844
+    ],
+    "icon": 49.6,
+    "overflow": false
+  },
+  "landscapeGuard": true,
+  "match": [
+    90,
+    87
+  ],
+  "music": {
+    "playing": true,
+    "duration": 87.272708,
+    "currentTime": 10.906332
+  },
+  "runtimeErrors": []
+}

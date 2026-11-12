@@ -1,0 +1,32 @@
+/* Soft toy lighting and local, species-specific map motion. */
+.product-art>svg{filter:drop-shadow(0 2px 1px #60455e24)}
+.pet-progress-art svg,.region-panorama [data-animal],.living-vignette [data-animal]{filter:drop-shadow(0 2px 1px #48624720)}
+.ambient-decoration,.map-grass{pointer-events:none}
+[data-animal],.flutter-wings,.living-eye,.map-grass,.windmill-rotor{transform-box:fill-box;transform-origin:center}
+[data-animal]{animation:resident-breathe 5s ease-in-out infinite;animation-delay:var(--scene-delay,0s)}
+[data-animal=butterfly],[data-animal=moth],[data-animal=bee],[data-animal=bat]{animation:winged-hover 4s ease-in-out infinite}
+.flutter-wings{animation:wing-flutter .7s ease-in-out infinite alternate}
+[data-animal=bee] .flutter-wings{animation-duration:.18s}
+.living-eye{animation:resident-blink 8s ease-in-out infinite;animation-delay:var(--scene-delay,0s)}
+.map-grass{transform-origin:center bottom;animation:grass-breeze 4.5s ease-in-out infinite alternate}
+.map-drift{animation:meadow-flight 11s ease-in-out infinite;animation-delay:var(--scene-delay,0s)}
+.windmill-rotor{transform-origin:63px 53px;transform-box:view-box;animation:pinwheel-turn 15s linear infinite}
+[data-place=lanterns]{transform-box:fill-box;transform-origin:center top;animation:lantern-sway 5s ease-in-out infinite alternate}
+[data-place=balloon],[data-place=kite],[data-place=cloud]{animation:sky-bob 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+[data-place=pond]>path,[data-place=oasis]>path:first-of-type,[data-place=tidepool]>path:first-of-type{animation:water-shine 4s ease-in-out infinite}
+.map-glow{animation:water-shine 3s ease-in-out infinite alternate}
+/* Off-screen scenes and picker thumbnails remain still. */
+.region-card svg *,.living-vignette svg *,.region-panorama svg *{animation-play-state:paused}
+.map-motion-active svg *{animation-play-state:running}
+.map-motion-paused .map-motion-active svg *{animation-play-state:paused!important}
+@keyframes resident-breathe{50%{transform:translateY(-1px) scale(1.015)}}
+@keyframes resident-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes winged-hover{50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes wing-flutter{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
+@keyframes grass-breeze{from{transform:skewX(-5deg)}to{transform:skewX(9deg)}}
+@keyframes meadow-flight{0%,100%{transform:translate(0,0)}30%{transform:translate(-24px,8px) rotate(-6deg)}65%{transform:translate(15px,15px) rotate(6deg)}}
+@keyframes pinwheel-turn{to{transform:rotate(360deg)}}
+@keyframes lantern-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes sky-bob{50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes water-shine{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.living-vignette svg *,.region-panorama svg *,.region-card svg *{animation:none!important}}

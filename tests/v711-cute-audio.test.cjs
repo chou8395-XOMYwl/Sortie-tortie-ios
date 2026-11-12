@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const calls=require('../web/animal-calls.js');
+test('pig frog and bee have voiced syllable phrases and quiet endings',()=>{for(const [type,phrase] of [['pig','oink-oink'],['frog','ribbit'],['bee','bzzz-bzzz']]){const s=calls.synthesize({id:type,type});assert.equal(s.phrase,phrase);assert.ok(s.data.slice(-200).every(v=>Math.abs(v)<.001));}});
+test('all fourteen original stereo score assets match their recorded hashes',()=>{const notes=require('../web/music/score-notes.json');assert.equal(notes.tracks.length,14);assert.equal(new Set(notes.tracks.map(t=>t.sha256)).size,14);for(const t of notes.tracks){assert.ok(t.seconds>70);const bytes=fs.readFileSync(`web/music/habitat-${t.habitat}.mp3`);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),t.sha256);}});
