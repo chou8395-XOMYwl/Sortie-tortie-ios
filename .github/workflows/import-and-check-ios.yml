@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: sortie-ios-bootstrap
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import-source:
